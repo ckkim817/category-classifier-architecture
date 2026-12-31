@@ -1,0 +1,3131 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "cc3-roadmap-contract",
+  "issue": "CKD-37",
+  "as_of": "2026-12-31",
+  "depends_on": [
+    {
+      "contract_id": "cc1-model-contract",
+      "schema_version": "1.0.0",
+      "path": "docs/contracts/cc1-model-contract.json",
+      "sha256": "a43e853da7fd5528a135bae7e99f6db9a1d16ce0e1c76fc7ea6a3eff4f66d0ca"
+    },
+    {
+      "contract_id": "cc2-pipeline-contract",
+      "schema_version": "1.0.0",
+      "path": "docs/contracts/cc2-pipeline-contract.json",
+      "sha256": "70e149223f24e0ac3a8b161dc53616a3489afd995698565b9999c1668a40b109"
+    }
+  ],
+  "frozen_files": {
+    "docs/1-1-model-architecture.md": "b2800b9d7a686c41ef823aafafb8064ad2253e0a708cc8babeed8d3311c94830",
+    "docs/contracts/cc1-model-contract.json": "a43e853da7fd5528a135bae7e99f6db9a1d16ce0e1c76fc7ea6a3eff4f66d0ca",
+    "scripts/verify_model_architecture.py": "51e179509e48ffce04a777c745cf2c11feb85a684ae3f3c10c22fb53b5f1b73e",
+    "tests/test_model_architecture.py": "b4aec89b635a7b3ad1e597e8d67b5beaf377c62df66a0b8372ff5ce233a9f5cc",
+    "docs/1-1-production-pipeline-cost.md": "6b506104196dfaef3152e031fadd104139496c470388267076074fcd0349d910",
+    "docs/contracts/cc2-pipeline-contract.json": "70e149223f24e0ac3a8b161dc53616a3489afd995698565b9999c1668a40b109",
+    "scripts/verify_pipeline_budget.py": "542ae13b9edc8ba0fc8452d33c0dd689a27bdf3da6ac3585d8c7c9591c64535c",
+    "tests/test_pipeline_budget.py": "66be287f7c368394ea06da1d33e4fd09c7c0470647ca8a9308bf00d2ec758c2f"
+  },
+  "parameters": {
+    "hitl.hours_per_day": {
+      "unit": "hour/workday",
+      "optimistic": 8,
+      "base": 24,
+      "conservative": 56,
+      "evidence": [
+        "A201"
+      ]
+    },
+    "hitl.utilization": {
+      "unit": "ratio",
+      "optimistic": 0.85,
+      "base": 0.8,
+      "conservative": 0.7,
+      "evidence": [
+        "A201"
+      ]
+    },
+    "hitl.workdays_per_week": {
+      "unit": "day",
+      "optimistic": 5,
+      "base": 5,
+      "conservative": 5,
+      "evidence": [
+        "A201"
+      ]
+    },
+    "hitl.double_review_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.1,
+      "base": 0.15,
+      "conservative": 0.2,
+      "evidence": [
+        "V205",
+        "A202"
+      ]
+    },
+    "hitl.probe_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.05,
+      "base": 0.05,
+      "conservative": 0.05,
+      "evidence": [
+        "A202"
+      ]
+    },
+    "hitl.random_audit_per_week": {
+      "unit": "products/week",
+      "optimistic": 500,
+      "base": 500,
+      "conservative": 500,
+      "evidence": [
+        "A203"
+      ]
+    },
+    "hitl.release_items_per_month": {
+      "unit": "products/month",
+      "optimistic": 800,
+      "base": 1000,
+      "conservative": 1500,
+      "evidence": [
+        "A203"
+      ]
+    },
+    "hitl.cs_ticket_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.0005,
+      "base": 0.001,
+      "conservative": 0.002,
+      "evidence": [
+        "A204"
+      ]
+    },
+    "hitl.new_leaf_items_per_month": {
+      "unit": "products/month",
+      "optimistic": 300,
+      "base": 1000,
+      "conservative": 2000,
+      "evidence": [
+        "A205"
+      ]
+    },
+    "hitl.active_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.001,
+      "base": 0.002,
+      "conservative": 0.003,
+      "evidence": [
+        "V203",
+        "V204",
+        "A206"
+      ]
+    },
+    "hitl.seller_audit_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.02,
+      "base": 0.02,
+      "conservative": 0.02,
+      "evidence": [
+        "A207"
+      ]
+    },
+    "kpi.seller_edit_rate": {
+      "unit": "ratio",
+      "optimistic": 0.1,
+      "base": 0.15,
+      "conservative": 0.25,
+      "evidence": [
+        "V18",
+        "A207"
+      ]
+    },
+    "kpi.ctr": {
+      "unit": "ratio",
+      "optimistic": 0.05,
+      "base": 0.03,
+      "conservative": 0.02,
+      "evidence": [
+        "A208"
+      ]
+    },
+    "kpi.cvr": {
+      "unit": "ratio",
+      "optimistic": 0.0266,
+      "base": 0.0212,
+      "conservative": 0.014,
+      "evidence": [
+        "V208",
+        "A208"
+      ]
+    },
+    "kpi.impressions_per_product_day": {
+      "unit": "impressions",
+      "optimistic": 5,
+      "base": 2,
+      "conservative": 1,
+      "evidence": [
+        "A208"
+      ]
+    },
+    "kpi.intra_product_correlation": {
+      "unit": "ratio",
+      "optimistic": 0.02,
+      "base": 0.05,
+      "conservative": 0.1,
+      "evidence": [
+        "A209"
+      ]
+    },
+    "distill.gap_close_per_cycle": {
+      "unit": "ratio",
+      "optimistic": 0.6,
+      "base": 0.5,
+      "conservative": 0.3,
+      "evidence": [
+        "V28",
+        "V203",
+        "A210"
+      ]
+    },
+    "distill.residual_floor": {
+      "unit": "ratio",
+      "optimistic": 0.6,
+      "base": 0.7,
+      "conservative": 0.85,
+      "evidence": [
+        "A210"
+      ]
+    },
+    "distill.gap_reopen_per_month": {
+      "unit": "ratio",
+      "optimistic": 0,
+      "base": 0.01,
+      "conservative": 0.03,
+      "evidence": [
+        "A210"
+      ]
+    },
+    "distill.examples": {
+      "unit": "products",
+      "optimistic": 500000,
+      "base": 1000000,
+      "conservative": 1500000,
+      "evidence": [
+        "A211"
+      ]
+    },
+    "distill.epochs": {
+      "unit": "epochs",
+      "optimistic": 2,
+      "base": 2,
+      "conservative": 3,
+      "evidence": [
+        "A211"
+      ]
+    },
+    "distill.runs": {
+      "unit": "runs",
+      "optimistic": 1,
+      "base": 2,
+      "conservative": 2,
+      "evidence": [
+        "A211"
+      ]
+    },
+    "distill.label_items": {
+      "unit": "products",
+      "optimistic": 40000,
+      "base": 60000,
+      "conservative": 100000,
+      "evidence": [
+        "A211"
+      ]
+    },
+    "distill.gold_items": {
+      "unit": "products",
+      "optimistic": 1000,
+      "base": 1000,
+      "conservative": 1000,
+      "evidence": [
+        "A203"
+      ]
+    },
+    "distill.pair_items": {
+      "unit": "products",
+      "optimistic": 30000,
+      "base": 50000,
+      "conservative": 80000,
+      "evidence": [
+        "A212"
+      ]
+    },
+    "distill.reprocess_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.01,
+      "base": 0.02,
+      "conservative": 0.04,
+      "evidence": [
+        "A212"
+      ]
+    },
+    "distill.contingency": {
+      "unit": "ratio",
+      "optimistic": 0.1,
+      "base": 0.2,
+      "conservative": 0.25,
+      "evidence": [
+        "A212"
+      ]
+    },
+    "reprocess.hardness": {
+      "unit": "ratio",
+      "optimistic": 1,
+      "base": 1.5,
+      "conservative": 2,
+      "evidence": [
+        "A212"
+      ]
+    },
+    "taxonomy.changed_leaves_per_quarter": {
+      "unit": "leaves",
+      "optimistic": 60,
+      "base": 150,
+      "conservative": 600,
+      "evidence": [
+        "V201",
+        "A213"
+      ]
+    },
+    "taxonomy.popularity_factor": {
+      "unit": "ratio",
+      "optimistic": 1,
+      "base": 1.5,
+      "conservative": 2,
+      "evidence": [
+        "A213"
+      ]
+    },
+    "taxonomy.overlap_factor": {
+      "unit": "ratio",
+      "optimistic": 4,
+      "base": 2,
+      "conservative": 1,
+      "evidence": [
+        "A213"
+      ]
+    }
+  },
+  "phases": {
+    "PH0": {
+      "name": "기준선과 관문",
+      "ramp": [],
+      "min_days": null,
+      "entry": [
+        "데이터 수령",
+        "V1 택소노미 등록"
+      ],
+      "exit": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "PF01",
+        "PF02",
+        "PF03",
+        "PF04",
+        "PF05",
+        "PF06",
+        "PF07",
+        "PF08",
+        "PF09",
+        "PF10",
+        "PF11",
+        "PF12",
+        "G6",
+        "G7",
+        "PG01"
+      ],
+      "rollback": [],
+      "owner": "ML"
+    },
+    "PH1": {
+      "name": "백필과 Shadow",
+      "ramp": [
+        "S0"
+      ],
+      "min_days": 14,
+      "entry": [
+        "PH0"
+      ],
+      "exit": [
+        "O08",
+        "O10",
+        "PG02",
+        "PG03",
+        "PG04",
+        "PG05"
+      ],
+      "rollback": [
+        "RT08"
+      ],
+      "owner": "플랫폼"
+    },
+    "PH2": {
+      "name": "제안과 5% Canary",
+      "ramp": [
+        "S1",
+        "S2"
+      ],
+      "min_days": 21,
+      "entry": [
+        "PH1",
+        "PG06"
+      ],
+      "exit": [
+        "PG05",
+        "PG07",
+        "PG08",
+        "PG09",
+        "PG10"
+      ],
+      "rollback": [
+        "RB1",
+        "RB2",
+        "RB3",
+        "RB4",
+        "RT01",
+        "RT02",
+        "RT03",
+        "RT04",
+        "RT05"
+      ],
+      "owner": "셀러UX"
+    },
+    "PH3": {
+      "name": "제한 자동화 20%",
+      "ramp": [
+        "S3"
+      ],
+      "min_days": 14,
+      "entry": [
+        "PH2"
+      ],
+      "exit": [
+        "PG05",
+        "PG07",
+        "PG08",
+        "PG09",
+        "PG10"
+      ],
+      "rollback": [
+        "RB1",
+        "RB2",
+        "RB3",
+        "RB4",
+        "RT01",
+        "RT02",
+        "RT03",
+        "RT04",
+        "RT05"
+      ],
+      "owner": "플랫폼"
+    },
+    "PH4": {
+      "name": "전면 전환",
+      "ramp": [
+        "S4"
+      ],
+      "min_days": 42,
+      "entry": [
+        "PH3"
+      ],
+      "exit": [
+        "PG05",
+        "PG07",
+        "PG08",
+        "PG09",
+        "PG10",
+        "PG11",
+        "PG12",
+        "PG13"
+      ],
+      "rollback": [
+        "RB1",
+        "RB2",
+        "RB3",
+        "RB4",
+        "RT01",
+        "RT02",
+        "RT03",
+        "RT04",
+        "RT05",
+        "RT06"
+      ],
+      "owner": "플랫폼"
+    },
+    "PH5": {
+      "name": "상시 고도화",
+      "ramp": [],
+      "min_days": null,
+      "entry": [
+        "PH4"
+      ],
+      "exit": [],
+      "rollback": [
+        "RB1",
+        "RB2",
+        "RB3",
+        "RB4",
+        "RT01",
+        "RT02",
+        "RT03",
+        "RT04",
+        "RT05",
+        "RT06",
+        "RT07",
+        "RT08"
+      ],
+      "owner": "ML"
+    }
+  },
+  "ramp": {
+    "S0": {
+      "mode": "shadow",
+      "traffic_bps": 0,
+      "days": 14,
+      "shadow_items": 50000
+    },
+    "S1": {
+      "mode": "canary",
+      "traffic_bps": 100,
+      "days": 7
+    },
+    "S2": {
+      "mode": "canary",
+      "traffic_bps": 500,
+      "days": 14
+    },
+    "S3": {
+      "mode": "canary",
+      "traffic_bps": 2000,
+      "days": 14
+    },
+    "S4": {
+      "mode": "canary",
+      "traffic_bps": 5000,
+      "days": 14
+    }
+  },
+  "observe_days_after_active": 28,
+  "short_ramps": {
+    "light": {
+      "LS0": {
+        "mode": "shadow",
+        "traffic_bps": 0,
+        "days": 7,
+        "shadow_items": 50000
+      },
+      "LS1": {
+        "mode": "canary",
+        "traffic_bps": 500,
+        "days": 7
+      },
+      "LS2": {
+        "mode": "canary",
+        "traffic_bps": 5000,
+        "days": 7
+      }
+    },
+    "emergency": {
+      "ES0": {
+        "mode": "shadow",
+        "traffic_bps": 0,
+        "days": 1,
+        "shadow_items": 10000
+      },
+      "ES1": {
+        "mode": "canary",
+        "traffic_bps": 500,
+        "days": 1
+      },
+      "ES2": {
+        "mode": "canary",
+        "traffic_bps": 5000,
+        "days": 1
+      }
+    }
+  },
+  "ramp_by_scope": {
+    "t1": "full",
+    "t2": "full",
+    "t3": "full",
+    "t4": "full",
+    "threshold": "light",
+    "taxonomy": "light"
+  },
+  "experiment": {
+    "alpha": 0.05,
+    "power": 0.95,
+    "planning_volume": "1m",
+    "max_steps_weeks": 8,
+    "srm_p_value": 0.001,
+    "margins_relative": {
+      "seller_edit": 0.1,
+      "cs_report": 0.5,
+      "ctr": 0.03,
+      "cvr": 0.05
+    },
+    "precision": {
+      "floor": 0.9,
+      "items_per_step": 1000,
+      "cumulative_floor": 0.92
+    },
+    "paired": {
+      "win_share": 0.55,
+      "noninferior_share": 0.45,
+      "decided_items": 1077
+    },
+    "regression": {
+      "disagreement": 0.08,
+      "familywise_false_reject": 0.1,
+      "units": 30,
+      "overall_margin": 0.01,
+      "bucket_margin": 0.02,
+      "category_margin": 0.03,
+      "bucket_share": {
+        "head_products": 0.696,
+        "torso_leaves": 4598,
+        "tail_few_leaves": 4892
+      },
+      "first_look_power": 0.8
+    },
+    "harm_looks": 14,
+    "seller_edit_first_max": 0.3
+  },
+  "gates": {
+    "PG01": {
+      "name": "기존 카테고리의 정확도",
+      "pass": "D_test와 D_leaf에서 B0의 leaf 정확도를 버킷별로 재고 단측 95% 하한과 함께 기록",
+      "fail": "측정하기 전에는 AP3을 켜지 않습니다."
+    },
+    "PG02": {
+      "name": "Shadow 표본",
+      "pass": "14일 이상(짧은 램프의 LS0는 7일), `comparison_record` 50,000건 이상, 빠진 기록 0.1% 이하",
+      "fail": "기간을 7일씩 늘립니다."
+    },
+    "PG03": {
+      "name": "Shadow 단가와 지연",
+      "pass": "상품당 비용이 계획의 105% 이하이고 O02(p50, p95, p99)를 지킴",
+      "fail": "PF11처럼 실측값을 넣고 다시 계산합니다."
+    },
+    "PG04": {
+      "name": "승인 비율과 일치 비율",
+      "pass": "T2 승인 비율과 T1, T2 일치 비율이 D_cal의 값과 5%p 이내",
+      "fail": "q와 문턱을 다시 맞춥니다."
+    },
+    "PG05": {
+      "name": "T2 승인 정밀도",
+      "pass": "T2가 승인한 상품(PH2부터는 적용된 상품)에서 무작위 1,000건을 검수해 단측 95% 하한이 0.90 이상(916건 이상 정답)",
+      "fail": "배정을 이전 비율로 되돌리고 원인 버킷의 자동 적용을 끕니다."
+    },
+    "PG06": {
+      "name": "되돌림 훈련",
+      "pass": "포인터를 바꿔 10초 안에 이전 번들로 돌아가고, 바꾼 카테고리 10,000건을 이전 값으로 10분 안에 복원",
+      "fail": "고칠 때까지 PH2를 시작하지 않습니다."
+    },
+    "PG07": {
+      "name": "표본 비율(SRM)",
+      "pass": "배정된 상품 수의 카이제곱 검정 p값이 0.001 이상",
+      "fail": "그 단계의 결과를 버리고 배정 코드를 고칩니다."
+    },
+    "PG08": {
+      "name": "셀러 수정률",
+      "pass": "대조군보다 상대 10% 넘게 나쁘지 않음(비열등). 첫 배포는 대조군에 제안 화면이 없으므로 수정률의 단측 95% 상한이 30% 이하",
+      "fail": "W11을 따릅니다."
+    },
+    "PG09": {
+      "name": "오분류 CS 신고율",
+      "pass": "대조군보다 상대 50% 넘게 나쁘지 않음(비열등)",
+      "fail": "W11을 따릅니다."
+    },
+    "PG10": {
+      "name": "검색 CTR",
+      "pass": "대조군보다 상대 3% 넘게 나쁘지 않음(비열등)",
+      "fail": "W11을 따릅니다."
+    },
+    "PG11": {
+      "name": "구매 전환율(CVR)",
+      "pass": "S4가 끝날 때 대조군보다 상대 5% 넘게 나쁘지 않음(비열등)",
+      "fail": "S4를 14일씩 늘리고, 56일이 되어도 못 정하면 책임자가 정합니다."
+    },
+    "PG12": {
+      "name": "누적 T2 승인 정밀도",
+      "pass": "S1부터 S4까지 모은 4,000건에서 단측 95% 하한이 0.92 이상",
+      "fail": "표본을 7,500건까지 늘려 한 번만 다시 판정합니다."
+    },
+    "PG13": {
+      "name": "전환 뒤 안정",
+      "pass": "ACTIVE가 되고 28일 동안 RB와 RT가 한 번도 걸리지 않고 O01, O02, O03, O11을 지킴",
+      "fail": "걸린 날부터 28일을 다시 셉니다."
+    },
+    "PG14": {
+      "name": "도전자 쌍비교",
+      "pass": "Shadow의 비교 기록을 상품 ID 해시 순서로 세워, 두 번들의 답이 갈린 상품 1,077건이 나올 때까지 사람이 가립니다. 도전자만 맞으면 1승, 둘 다 맞거나 둘 다 틀리면 0.5승으로 세고 합을 내림합니다. 이긴 비율의 단측 95% 하한이 정확도 개선 목적이면 0.50, 비용 절감이나 택소노미와 문턱 변경이면 0.45보다 큼",
+      "fail": "도전자를 REJECTED로 끝냅니다. 기록 50,000건에 갈린 상품이 1,077건보다 적으면(2.2% 미만) 모두 보고 PG15만으로 판정합니다."
+    },
+    "PG15": {
+      "name": "조각별 퇴행 금지",
+      "pass": "전체 -1%p, 버킷별(Head, Torso, Tail과 Few를 합친 것) -2%p, 대분류별 -3%p보다 나빠지지 않음(짝지은 차이의 단측 95% 하한). 표본과 순서는 W47을 따름",
+      "fail": "대분류는 1,689건까지 채워 한 번만 다시 판정합니다. 그래도 하나라도 어기면 승격하지 않습니다."
+    },
+    "PG16": {
+      "name": "신규 leaf 감사",
+      "pass": "짧은 램프나 전체 램프의 카나리에서 신규 leaf(분할로 생긴 자식 포함)로 승인된 상품을 모두 감사하고, 감사하지 않은 상품을 신규 leaf로 화면에 싣지 않음(0건)",
+      "fail": "감사가 밀리면 카나리 기간을 7일씩 늘립니다. 정밀도 하한이 0.80에 못 미친 leaf는 번들을 막지 않고 NL1에 남겨 부모 카테고리로 보입니다."
+    },
+    "PG17": {
+      "name": "긴급 변경 확인",
+      "pass": "ES0에서 영향받은 상품 가운데 답이 갈린 200건(모자라면 모두)을 가려 도전자가 진 상품이 이긴 상품보다 많지 않고, 형식 위반과 택소노미에 없는 leaf ID가 0건",
+      "fail": "그 변경을 빼고 다시 만들거나 짧은 램프로 옮깁니다."
+    }
+  },
+  "kpis": {
+    "KP01": {
+      "name": "T2 승인 정밀도",
+      "definition": "T2가 승인해 적용된 상품 가운데 검수 결과가 맞는 비율",
+      "unit": "상품",
+      "use": "승격(PG05, PG12)"
+    },
+    "KP02": {
+      "name": "셀러 수정률",
+      "definition": "확정된 제안(AP1, AP2)을 본 새 상품 가운데 셀러가 그 단계가 끝날 때까지 다른 leaf로 바꾼 비율. 두 군을 같은 날짜까지 셉니다. 등록 뒤 30일의 값은 따로 관찰합니다.",
+      "unit": "상품",
+      "use": "승격(PG08)"
+    },
+    "KP03": {
+      "name": "오분류 CS 신고율",
+      "definition": "그 단계가 끝날 때까지 오분류로 분류된 CS 티켓이 1건 이상인 상품의 비율. 두 군을 같은 날짜까지 셉니다. 30일의 값은 따로 관찰합니다.",
+      "unit": "상품",
+      "use": "승격(PG09)"
+    },
+    "KP04": {
+      "name": "검색 CTR",
+      "definition": "검색과 카테고리 화면의 상품 노출당 클릭",
+      "unit": "노출(상품으로 묶음)",
+      "use": "승격(PG10)"
+    },
+    "KP05": {
+      "name": "구매 전환율",
+      "definition": "상품 클릭당 구매",
+      "unit": "클릭(상품으로 묶음)",
+      "use": "첫 배포의 승격(PG11), 그 뒤에는 관찰"
+    },
+    "KP06": {
+      "name": "카테고리 필터 불일치율",
+      "definition": "필터나 카테고리 화면에서 들어와 10초 안에 되돌아간 클릭의 비율",
+      "unit": "클릭",
+      "use": "관찰, 검수 후보 선별"
+    },
+    "KP07": {
+      "name": "사람 없이 끝난 비율",
+      "definition": "T2, T3, T4가 승인한 상품의 비율(1 - T5)",
+      "unit": "상품",
+      "use": "관찰, 증류 효과"
+    },
+    "KP08": {
+      "name": "상품 100만 건당 추론 비용",
+      "definition": "실측 토큰과 단가로 구한 CC1 M11",
+      "unit": "상품",
+      "use": "비용(PG03, RT05)"
+    }
+  },
+  "triggers": {
+    "RT01": {
+      "signal": "SRM p값 0.001 미만",
+      "mode": "자동",
+      "action": "새 배정을 멈추고 그 단계의 결과를 버립니다.",
+      "owner": "데이터"
+    },
+    "RT02": {
+      "signal": "KP02, KP03, KP04, KP05 가운데 하나가 대조군보다 나쁘고 일별 단측 p값이 0.05 ÷ 14 미만(z 2.69 초과). 첫 배포의 KP02는 30%와 견줌",
+      "mode": "자동",
+      "action": "`traffic_bps`를 0으로 만들고 바꾼 카테고리를 이전 값으로 복원합니다.",
+      "owner": "플랫폼"
+    },
+    "RT03": {
+      "signal": "T2 승인 감사의 단측 95% 하한이 0.90 미만",
+      "mode": "자동",
+      "action": "AP1과 AP3의 자동 적용을 끄고 모든 결과를 셀러와 MD에게 제안으로만 보냅니다.",
+      "owner": "ML"
+    },
+    "RT04": {
+      "signal": "하루 오분류 CS 신고가 대조군 비율로 기대한 수의 푸아송 상위 0.1%를 넘음",
+      "mode": "자동",
+      "action": "새 적용을 멈추고, 신고가 몰린 leaf의 상품을 복원합니다.",
+      "owner": "플랫폼"
+    },
+    "RT05": {
+      "signal": "상품당 실측 비용이 계획의 120% 초과, 또는 `experiment.max_usd` 소진",
+      "mode": "자동",
+      "action": "새 배정을 멈춥니다.",
+      "owner": "플랫폼"
+    },
+    "RT06": {
+      "signal": "leaf 하나의 상품 수가 하루에 30% 넘게, 100건 넘게 바뀜(대응표로 옮긴 변화는 뺌)",
+      "mode": "자동",
+      "action": "그 leaf로 들어오고 나가는 적용을 멈추고 MD가 확인합니다.",
+      "owner": "MD"
+    },
+    "RT07": {
+      "signal": "드리프트 지표(DR01부터 DR10)가 조치 문턱을 넘음",
+      "mode": "자동",
+      "action": "그 지표에 정한 TR 조치를 따릅니다.",
+      "owner": "ML"
+    },
+    "RT08": {
+      "signal": "백필의 O08이나 O10 위반",
+      "mode": "수동",
+      "action": "결과를 싣지 않고 CC2의 복구 절차를 따릅니다.",
+      "owner": "플랫폼"
+    }
+  },
+  "hitl": {
+    "plan_utilization_max": 0.85,
+    "mandatory": [
+      "random_audit",
+      "release_check",
+      "cs_ticket",
+      "new_leaf"
+    ],
+    "elastic": {
+      "t5": 0.5,
+      "active_learning": 0.2,
+      "seller_audit": 0.3
+    },
+    "mandatory_wait_days_max": 3,
+    "explore_ratio": 0.1,
+    "source_map": {
+      "random_audit": "drift_sample",
+      "release_check": "canary_disagreement",
+      "cs_ticket": "gate_recheck",
+      "new_leaf": "gate_recheck",
+      "t5": "t5",
+      "active_learning": "drift_sample",
+      "seller_audit": "gate_recheck"
+    },
+    "priority": {
+      "exposure_cap": 4,
+      "bucket_bonus": {
+        "Head": 1.0,
+        "Torso": 1.2,
+        "Tail": 1.5,
+        "Few": 2.0
+      },
+      "new_leaf_bonus": {
+        "NL1": 2.0,
+        "NL2": 1.5,
+        "NL3": 1.0
+      }
+    },
+    "quality": {
+      "agreement_min": 0.85,
+      "kappa_min": 0.8,
+      "probe_window": 50,
+      "probe_min": 0.9,
+      "probe_stop": 0.8,
+      "reviewers_min": 3
+    }
+  },
+  "label_policy": {
+    "max_model_derived_share": 0.3,
+    "min_replay_share": 0.5,
+    "evaluation": {
+      "sizes": {
+        "D_cal": 5000,
+        "D_test": 5000
+      },
+      "refresh_step": 500,
+      "min_test_items": 4947,
+      "overlap_cosine": 0.97,
+      "overlap_reference": "첫 T1의 임베딩으로 고정",
+      "compare_new_eval_with": "T1 학습에 한 번이라도 쓴 모든 표본",
+      "compare_new_train_with": "지금과 예전의 모든 평가 표본"
+    },
+    "rows": [
+      {
+        "id": "LB01",
+        "source": "T4 승인 결과",
+        "profile": "P0",
+        "t4_family": "openai",
+        "second_reader": "claude-haiku-5-5",
+        "arbiter": "claude-sonnet-5-6",
+        "label_kind": [
+          "consensus",
+          "adjudicated"
+        ],
+        "split": "train"
+      },
+      {
+        "id": "LB02",
+        "source": "T4 승인 결과",
+        "profile": "P1",
+        "t4_family": "anthropic",
+        "second_reader": "gpt-6-luna",
+        "arbiter": null,
+        "label_kind": [
+          "consensus"
+        ],
+        "split": "train"
+      },
+      {
+        "id": "LB03",
+        "source": "T4 승인 결과",
+        "profile": "P2",
+        "t4_family": "anthropic",
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [],
+        "split": "excluded"
+      },
+      {
+        "id": "LB04",
+        "source": "T2, T3 판정",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [],
+        "split": "excluded"
+      },
+      {
+        "id": "LB05",
+        "source": "운영 검수 확정(2인 일치 또는 3인 조정)",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [
+          "adjudicated"
+        ],
+        "split": "train"
+      },
+      {
+        "id": "LB06",
+        "source": "운영 검수 1인이 T4나 교사의 답과 일치",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [
+          "consensus"
+        ],
+        "split": "train"
+      },
+      {
+        "id": "LB07",
+        "source": "사람 정답(D_cal, D_test, D_leaf와 주기마다의 갱신분)",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [
+          "human"
+        ],
+        "split": "eval"
+      },
+      {
+        "id": "LB08",
+        "source": "셀러 합의",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [
+          "weak"
+        ],
+        "split": "train"
+      },
+      {
+        "id": "LB09",
+        "source": "클릭, 장바구니, 구매, 필터, CS 신호",
+        "profile": "*",
+        "t4_family": null,
+        "second_reader": null,
+        "arbiter": null,
+        "label_kind": [],
+        "split": "excluded"
+      }
+    ]
+  },
+  "seller": {
+    "distinct_sellers_unanimous": 3,
+    "distinct_sellers_majority": 5,
+    "majority_min": 4,
+    "same_wrong_answer": 0.6,
+    "min_precision": 0.95,
+    "trust_lower_min": 0.8,
+    "undo_minutes": 10,
+    "min_view_seconds": 2,
+    "burst_edits": 20,
+    "burst_hours": 24,
+    "exposure_jump": 3,
+    "shuffle_ratio": 0.05,
+    "no_suggestion_ratio": 0.02,
+    "silence_hours": 72,
+    "abuse_rules": [
+      "outside_candidates",
+      "exposure_jump_t2_disagrees",
+      "lower_fee_t2_disagrees",
+      "burst_same_leaf",
+      "title_spam"
+    ],
+    "registration": {
+      "RG01": {
+        "stage": "response",
+        "result_state": [
+          "provisional"
+        ],
+        "status": [],
+        "tier": [],
+        "policy": "AP5"
+      },
+      "RG02": {
+        "stage": "response",
+        "result_state": [
+          "accepted"
+        ],
+        "status": [],
+        "tier": [],
+        "policy": "AP5"
+      },
+      "RG03": {
+        "stage": "confirmed",
+        "result_state": [
+          "final"
+        ],
+        "status": [
+          "auto_accepted"
+        ],
+        "tier": [
+          "T2"
+        ],
+        "policy": "AP1"
+      },
+      "RG04": {
+        "stage": "confirmed",
+        "result_state": [
+          "final"
+        ],
+        "status": [
+          "auto_accepted"
+        ],
+        "tier": [
+          "T3",
+          "T4"
+        ],
+        "policy": "AP2"
+      },
+      "RG05": {
+        "stage": "confirmed",
+        "result_state": [
+          "final"
+        ],
+        "status": [
+          "review_queued",
+          "best_guess"
+        ],
+        "tier": [
+          "T5"
+        ],
+        "policy": "AP4"
+      },
+      "RG06": {
+        "stage": "confirmed",
+        "result_state": [
+          "final"
+        ],
+        "status": [
+          "unclassifiable"
+        ],
+        "tier": [
+          "T5"
+        ],
+        "policy": "AP4"
+      },
+      "RG07": {
+        "stage": "overdue",
+        "result_state": [],
+        "status": [],
+        "tier": [],
+        "policy": "AP5"
+      }
+    }
+  },
+  "distill": {
+    "horizon_months": 36,
+    "default_cycles": [
+      1,
+      7
+    ],
+    "payback_max_months": 12,
+    "volumes": [
+      "300k",
+      "1m",
+      "3m",
+      "10m"
+    ],
+    "shadow_items": 50000,
+    "eval_full_items": 5000,
+    "eval_routed_items": 15000,
+    "t1_t2_same_wrong_max_increase": 0.05
+  },
+  "taxonomy": {
+    "catalog_products": 5000000,
+    "leaves": 10000,
+    "candidates": 24,
+    "max_affected_ratio_per_release": 0.3,
+    "emergency_leaves_max": 10,
+    "lifecycle": {
+      "NL0": {
+        "name": "등록",
+        "enter": "정의, 보기 키, 합성 상품명 20개 등록",
+        "verified_labels_min": 0
+      },
+      "NL1": {
+        "name": "온보딩",
+        "enter": "새 번들이 CANARY",
+        "verified_labels_min": 0
+      },
+      "NL2": {
+        "name": "집중 학습",
+        "enter": "검증 라벨 10건",
+        "verified_labels_min": 10
+      },
+      "NL3": {
+        "name": "정식",
+        "enter": "검증 라벨 30건, 감사 정밀도 하한 0.80 이상",
+        "verified_labels_min": 30
+      }
+    },
+    "promotion_precision_lower": 0.8,
+    "dormant_days": 90,
+    "dormant_products": 10,
+    "reclassify": {
+      "slots": 1000,
+      "max_input_revision": 2147482
+    },
+    "changes": {
+      "TX01": {
+        "name": "신설(Add)",
+        "mapping": "정의, 보기 키, 합성 상품명 20개를 등록합니다. 대응표에는 옮길 것이 없습니다.",
+        "index": "α를 0으로 두고 검색 점수로만 후보에 넣습니다(CC1 D04, D06).",
+        "rerun": "다시 검색한 후보 24개에 새 leaf가 든 상품을 T2부터 다시 판정합니다.",
+        "labels": "학습 라벨은 그대로 두고 새 leaf는 NL0부터 시작합니다. 평가 정답은 어느 번들이든 새 leaf를 답으로 낸 상품만 사람이 새 버전에서 다시 고르고, D_leaf에 새 leaf마다 1건을 더합니다."
+      },
+      "TX02": {
+        "name": "분할(Split)",
+        "mapping": "옛 leaf 하나를 새 leaf 여러 개에 잇고, 기본값으로 옮길 자식 하나를 MD가 정합니다.",
+        "index": "자식마다 정의와 임베딩을 새로 만들고 옛 leaf의 벡터는 뺍니다.",
+        "rerun": "결과나 후보에 옛 leaf가 있는 상품을 다시 판정합니다. 끝날 때까지 화면에는 부모 카테고리를 보입니다.",
+        "labels": "옛 leaf의 학습 라벨은 부모까지만 쓰고(계층 손실), leaf 정답으로는 쓰지 않습니다. 평가 정답은 사람이 다시 고릅니다."
+      },
+      "TX03": {
+        "name": "병합(Merge)",
+        "mapping": "옛 leaf 여러 개를 새 leaf 하나에 잇습니다.",
+        "index": "대표 임베딩을 합친 라벨로 다시 만듭니다.",
+        "rerun": "결과는 대응표로 바로 옮겨 서비스하고, 후보에 옛 leaf가 있던 상품은 bulk 레인에서 다시 판정합니다.",
+        "labels": "학습과 평가 라벨을 모두 새 leaf로 옮깁니다."
+      },
+      "TX04": {
+        "name": "폐기와 이동(Deprecate/Move)",
+        "mapping": "이동은 1:1로 잇고, 폐기는 갈 곳을 적거나 null로 둡니다.",
+        "index": "이동은 전체 경로(보기 키)가 바뀌므로 경로 임베딩을 새로 만듭니다.",
+        "rerun": "이동은 결과를 바로 옮기고 후보에 있던 상품을 다시 판정합니다. 갈 곳이 없는 폐기는 새 leaf가 정해질 때까지 부모 카테고리를 보입니다.",
+        "labels": "이동은 라벨을 옮깁니다. 갈 곳이 없는 폐기는 학습 라벨을 빼고, 평가 정답은 사람이 새 버전에서 다시 고릅니다. 알맞은 leaf가 없는 정답만 빼고 W30대로 채웁니다."
+      }
+    }
+  },
+  "drift": {
+    "probes": {
+      "t2_items": 500,
+      "t3_items": 100,
+      "t4_items": 50,
+      "baseline_flip_rate": 0.01,
+      "false_alarm": 0.001
+    },
+    "psi": {
+      "bins": 26,
+      "warn": 0.1,
+      "act": 0.25
+    },
+    "detectors": {
+      "DR01": {
+        "signal": "예측 대분류 분포",
+        "measure": "최근 7일과 앞선 28일의 PSI(대분류 26칸)",
+        "warn": "0.10",
+        "act": "0.25",
+        "action": "TR2"
+      },
+      "DR02": {
+        "signal": "입력 형태",
+        "measure": "상품명 길이, 상세 텍스트 유무, 이미지 수, 처음 보는 브랜드 비율의 PSI(각 10칸)",
+        "warn": "0.10",
+        "act": "0.25",
+        "action": "TR2"
+      },
+      "DR03": {
+        "signal": "T2 승인 비율과 T1, T2 일치 비율",
+        "measure": "D_cal 값과의 차(1시간, 표본 1,000건 이상)",
+        "warn": "3%p",
+        "act": "5%p(O11)",
+        "action": "TR3"
+      },
+      "DR04": {
+        "signal": "`other` 선택 비율",
+        "measure": "최근 7일 ÷ 앞선 28일",
+        "warn": "1.3배",
+        "act": "1.5배",
+        "action": "TR4"
+      },
+      "DR05": {
+        "signal": "보정 오차(ECE)",
+        "measure": "무작위 감사 4주 2,000건 가운데 T2 승인분",
+        "warn": "0.03(G4)",
+        "act": "0.05",
+        "action": "TR1"
+      },
+      "DR06": {
+        "signal": "T2 승인 정밀도",
+        "measure": "같은 감사의 단측 95% 하한",
+        "warn": "0.92",
+        "act": "0.90",
+        "action": "TR3"
+      },
+      "DR07": {
+        "signal": "외부 모델 변화",
+        "measure": "고정 문항을 날마다 다시 물어 답이 바뀐 수(T2 500건, T3 100건, T4 50건)",
+        "warn": "응답의 모델 버전 문자열이 바뀜",
+        "act": "14건, 6건, 5건 이상",
+        "action": "TR3"
+      },
+      "DR08": {
+        "signal": "셀러 수정률",
+        "measure": "최근 7일 ÷ 앞선 28일",
+        "warn": "1.1배",
+        "act": "1.25배",
+        "action": "TR2"
+      },
+      "DR09": {
+        "signal": "T1과 T2가 함께 틀릴 때 같은 오답을 고른 비율",
+        "measure": "D_test와 최근 감사 표본",
+        "warn": "+3%p",
+        "act": "+5%p",
+        "action": "TR5"
+      },
+      "DR10": {
+        "signal": "제공자의 모델 종료 공지",
+        "measure": "공지 화면을 날마다 확인",
+        "warn": "공지됨",
+        "act": "종료 90일 전",
+        "action": "TR6"
+      }
+    },
+    "actions": {
+      "TR1": {
+        "name": "재보정",
+        "do": "저장된 판독으로 q와 문턱만 다시 맞춥니다. 바닥값(0.92, 0.72, 0.55)은 바꾸지 않습니다.",
+        "scope": "`threshold`",
+        "cost": "새로 T3와 T4에 가는 상품만"
+      },
+      "TR2": {
+        "name": "원인 확인 뒤 재학습",
+        "do": "감사 표본 200건으로 정확도가 떨어졌는지 보고, 떨어졌으면 증류 주기를 앞당깁니다. 시즌 달력에 미리 적은 변화이고 DR06이 정상이면 기록만 합니다.",
+        "scope": "`t1`",
+        "cost": "증류 한 번의 비용"
+      },
+      "TR3": {
+        "name": "T2 승인 중지",
+        "do": "O11의 조치대로 T2 승인을 멈추고 표본 200건을 검수합니다. 모델이 바뀐 것이면 D_cal로 다시 보정해 G3와 G4를 통과할 때까지 풀지 않습니다.",
+        "scope": "`threshold` 또는 `t2`",
+        "cost": "멈춘 동안 T3 진입 상한 40%까지"
+      },
+      "TR4": {
+        "name": "새 leaf 수요 확인",
+        "do": "`other`를 고른 상품을 임베딩으로 묶어, 서로 다른 셀러 5명 이상의 상품 50건 이상인 묶음을 MD에게 신설 후보로 보냅니다.",
+        "scope": "`taxonomy`",
+        "cost": "택소노미 릴리스 비용"
+      },
+      "TR5": {
+        "name": "독립성 점검",
+        "do": "최근 증류분을 뺀 T1과 비교해, 증류 때문이면 그 번들을 쓰지 않습니다.",
+        "scope": "`t1`",
+        "cost": "증류 한 번의 비용"
+      },
+      "TR6": {
+        "name": "모델 이전",
+        "do": "예비 조합(CC2 P1, P2)이나 후속 모델을 D_cal에서 보정하고 G3, G4, G5, PG14, PG15를 거쳐 옮깁니다.",
+        "scope": "`t2` 또는 `t4`",
+        "cost": "`rerun` 단가 × 비교 상품 수"
+      }
+    }
+  },
+  "records": {
+    "feedback_event": {
+      "event_id": {
+        "type": "string",
+        "nullable": false,
+        "rule": "product_id, content_hash, actor_key, signal, created_at을 U+001F로 이어 sha256한 값입니다."
+      },
+      "product_id": {
+        "type": "string",
+        "nullable": false,
+        "rule": "상품 ID입니다."
+      },
+      "content_hash": {
+        "type": "string",
+        "nullable": false,
+        "rule": "그때 상품 내용의 해시입니다(CC2 U19)."
+      },
+      "bundle_id": {
+        "type": "string",
+        "nullable": false,
+        "rule": "제안이나 화면을 만든 번들입니다."
+      },
+      "signal": {
+        "type": "string",
+        "nullable": false,
+        "rule": "신호의 종류입니다.",
+        "enum": [
+          "seller_accept",
+          "seller_edit",
+          "seller_undo",
+          "cs_misclassified",
+          "filter_bounce",
+          "search_click",
+          "add_to_cart",
+          "purchase"
+        ]
+      },
+      "actor_key": {
+        "type": "string",
+        "nullable": true,
+        "rule": "셀러는 사업자 단위 ID를 소금값과 함께 해시한 값이고, 고객 신호는 null입니다. 고객 ID는 저장하지 않습니다."
+      },
+      "shown_leaf_ids": {
+        "type": "array",
+        "nullable": false,
+        "rule": "화면에 보인 후보를 보인 순서대로 적습니다. 제안 화면이 아니면 빈 배열입니다."
+      },
+      "selected_leaf_id": {
+        "type": "string",
+        "nullable": true,
+        "rule": "고른 leaf입니다. 고른 것이 없으면 null입니다."
+      },
+      "position": {
+        "type": "integer",
+        "nullable": true,
+        "rule": "고른 후보나 노출된 상품의 순서(1부터)입니다."
+      },
+      "propensity": {
+        "type": "number",
+        "nullable": true,
+        "rule": "그 순서로 보였을 확률입니다. 가중치는 이 값의 역수입니다."
+      },
+      "view_ms": {
+        "type": "integer",
+        "nullable": true,
+        "rule": "화면을 본 시간입니다."
+      },
+      "created_at": {
+        "type": "string",
+        "nullable": false,
+        "rule": "ISO 8601 시각입니다."
+      }
+    },
+    "category_assignment": {
+      "product_id": {
+        "type": "string",
+        "nullable": false,
+        "rule": "상품 ID입니다."
+      },
+      "revision": {
+        "type": "integer",
+        "nullable": false,
+        "rule": "CC2에 저장한 revision입니다(W45의 판 번호)."
+      },
+      "previous_leaf_id": {
+        "type": "string",
+        "nullable": true,
+        "rule": "바꾸기 전의 leaf입니다. 없었으면 null입니다."
+      },
+      "new_leaf_id": {
+        "type": "string",
+        "nullable": true,
+        "rule": "바꾼 뒤의 leaf입니다. 아직 답이 없으면 null입니다."
+      },
+      "display_node_id": {
+        "type": "string",
+        "nullable": true,
+        "rule": "화면에 보이는 카테고리 노드입니다. leaf이거나 상위 카테고리이고, 미분류면 null입니다."
+      },
+      "display_taxonomy_version": {
+        "type": "string",
+        "nullable": false,
+        "rule": "display_node_id의 택소노미 버전입니다. 언제나 ACTIVE 번들의 버전입니다."
+      },
+      "policy": {
+        "type": "string",
+        "nullable": false,
+        "rule": "적용 규칙입니다.",
+        "enum": [
+          "AP1",
+          "AP2",
+          "AP3",
+          "AP4",
+          "AP5",
+          "seller",
+          "reviewer",
+          "restore",
+          "taxonomy_mapping"
+        ]
+      },
+      "bundle_id": {
+        "type": "string",
+        "nullable": false,
+        "rule": "이 결과를 만든 번들입니다."
+      },
+      "experiment_id": {
+        "type": "string",
+        "nullable": true,
+        "rule": "실험 중이면 실험 ID입니다."
+      },
+      "taxonomy_version": {
+        "type": "string",
+        "nullable": false,
+        "rule": "new_leaf_id의 택소노미 버전입니다."
+      },
+      "restorable_until": {
+        "type": "string",
+        "nullable": false,
+        "rule": "적용한 날부터 90일 뒤의 시각입니다."
+      },
+      "applied_at": {
+        "type": "string",
+        "nullable": false,
+        "rule": "ISO 8601 시각입니다."
+      }
+    }
+  },
+  "evidence": {
+    "V201": {
+      "kind": "verified",
+      "claim": "Shopify 택소노미의 릴리스 파일을 직접 견준 결과, 2024-06부터 2026-06까지 24개월 동안 leaf가 8,251개에서 11,942개로 45% 늘었습니다. 릴리스 여섯 번에 새 leaf가 76, 236, 103, 1,042, 699, 2,224개(합 4,380개, 월평균 약 183개) 생겼고, 137개가 없어졌고, leaf 552개가 하위 카테고리로 나뉘었습니다. 2026-08 릴리스에는 카테고리 변경이 없었습니다.",
+      "sources": [
+        "https://github.com/Shopify/product-taxonomy/releases"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V202": {
+      "kind": "verified",
+      "claim": "Shopify는 2026-10-27에 카테고리 49,686개를 한꺼번에 더한 v2026-10을 냈다가 채택하지 않고 철회했습니다. 릴리스 노트에 `Withdrawn. Shopify has not adopted this version.`이라고 적혀 있습니다.",
+      "sources": [
+        "https://github.com/Shopify/product-taxonomy/releases/tag/v2026-10",
+        "https://github.com/Shopify/product-taxonomy/releases/tag/v2026-11"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V203": {
+      "kind": "verified",
+      "claim": "불확실성 기반 Active Learning으로 BERT를 학습하면 AG News에서 라벨의 0.4%로 정확도 0.904(전체 라벨 0.946), CR에서 15.45%로 0.919(전체 0.925)를 얻었습니다. 이 논문의 데이터는 클래스가 2개에서 6개뿐입니다.",
+      "sources": [
+        "https://ar5iv.arxiv.org/html/2107.05687"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V204": {
+      "kind": "verified",
+      "claim": "AcTune은 불확실한 표본은 사람이 라벨하고 확실한 표본은 자기 학습에 쓰는 방식으로, 텍스트 분류 데이터 6개에서 라벨 효율을 평균 56.2% 높였습니다.",
+      "sources": [
+        "https://ar5iv.arxiv.org/html/2112.08787"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V205": {
+      "kind": "verified",
+      "claim": "상품 연결 시스템의 가장 어려운 표본에서 훈련받은 운영자의 정확도는 83.0%, VLM은 96.7%였습니다. 이 시스템은 VLM 두 개의 합의 라벨 수백만 건으로 작은 모델을 증류하고, 사람이 인증한 표본으로 정밀도 98% 문턱을 확인합니다.",
+      "sources": [
+        "https://arxiv.org/html/2608.25037"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V206": {
+      "kind": "verified",
+      "claim": "Walmart는 7B 교사 모델이 라벨한 대규모 데이터로 1.1억 파라미터 학생 모델을 증류해 교사와 비슷한 성능을 얻었고, 2주 동안의 온라인 A/B에서 세션당 장바구니 담기 비율이 0.8% 올랐습니다.",
+      "sources": [
+        "https://arxiv.org/html/2505.07105v1"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V207": {
+      "kind": "verified",
+      "claim": "온라인 실험 안내서는 표본 수를 미리 계산하고, 요일 효과를 피하도록 1주나 2주 이상을 1주의 배수로 돌리라고 권합니다. 변경의 영향을 받을 수 있는 대상만 분석하면 필요한 표본이 줄어듭니다.",
+      "sources": [
+        "https://exp-platform.com/Documents/GuideControlledExperiments.pdf"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V208": {
+      "kind": "verified",
+      "claim": "IRP Commerce가 집계한 전자상거래 세션 전환율은 2026년 11월 2.12%, 2025년 11월 2.25%입니다. 한국만 집계한 공식 수치는 찾지 못했습니다.",
+      "sources": [
+        "https://www.irpcommerce.com/en/gb/ecommercemarketdata.aspx?Market=0"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V209": {
+      "kind": "verified",
+      "claim": "전자상거래 검색 로그 KuaiSearch에서 상품 노출당 클릭률은 검색어 길이에 따라 0.0349에서 0.0400입니다.",
+      "sources": [
+        "https://arxiv.org/html/2602.11518v1"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V210": {
+      "kind": "verified",
+      "claim": "양면 시장에서 상품이나 고객 한쪽만 무작위로 나누면 서로 경쟁하는 상품끼리 영향을 주고받아 추정값이 한쪽으로 치우치고, 가격 실험에서는 부호까지 뒤집힐 수 있습니다.",
+      "sources": [
+        "https://arxiv.org/abs/2104.12222",
+        "https://arxiv.org/abs/2310.17165"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V211": {
+      "kind": "verified",
+      "claim": "클릭은 노출 위치에 크게 좌우되므로 그대로 학습 신호로 쓰면 결과가 나빠지고, 노출 확률의 역수로 가중해야 합니다.",
+      "sources": [
+        "https://arxiv.org/abs/1608.04468"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V212": {
+      "kind": "verified",
+      "claim": "추천에 이미 노출된 사용자의 데이터로 다시 학습하면 되먹임 고리가 생겨, 효용은 늘지 않고 행동만 비슷해집니다.",
+      "sources": [
+        "https://arxiv.org/abs/1710.11214"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V213": {
+      "kind": "verified",
+      "claim": "표본 비율 불일치(SRM)는 카이제곱 검정의 p값이 0.001보다 작을 때 표시하는 것이 보통입니다.",
+      "sources": [
+        "https://confidence.spotify.com/glossary/sample-ratio-mismatch"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V214": {
+      "kind": "verified",
+      "claim": "PSI는 0.1 미만이면 큰 변화 없음, 0.25 이상이면 큰 변화로 읽는 관례가 있지만, 표본 수와 구간 수를 고려하지 않는다는 비판을 받습니다.",
+      "sources": [
+        "https://arxiv.org/html/2303.01227"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V215": {
+      "kind": "verified",
+      "claim": "분포가 같은 두 표본(33,333건과 100,000건)을 직접 만들어 PSI를 재면, 26칸에서는 평균 0.0010이지만 10,000칸에서는 평균 0.2468입니다. 아무 변화가 없어도 leaf 단위 PSI는 0.25에 닿습니다.",
+      "sources": [
+        "직접 측정(모의실험: Zipf 분포, 26칸 100회, 10,000칸 20회)"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V216": {
+      "kind": "verified",
+      "claim": "널리 쓰는 공개 데이터 10개의 시험 표본에도 라벨 오류가 평균 3.3% 이상 있습니다.",
+      "sources": [
+        "https://ar5iv.arxiv.org/html/2103.14749"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V217": {
+      "kind": "verified",
+      "claim": "OpenAI는 정식 모델을 종료하기 6개월 전에, Anthropic은 60일 전에 알립니다. `gemini-decision-2`는 2026-12-15에 나왔고 종료일이 정해지지 않았으며, Google은 종료 전에 미리 알린다고만 적었습니다.",
+      "sources": [
+        "https://developers.openai.com/api/docs/deprecations",
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "https://ai.google.dev/gemini-api/docs/deprecations"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V218": {
+      "kind": "verified",
+      "claim": "Google SRE Workbook은 트래픽 5%에 먼저 내면 오류율 20%인 결함도 전체 오류율을 1%로 묶는다고 설명합니다.",
+      "sources": [
+        "https://sre.google/workbook/canarying-releases/"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V219": {
+      "kind": "verified",
+      "claim": "Newegg은 판매자의 카테고리 오등록을 종류, SKU 수, 이전 위반 횟수로 등급을 매겨 경고, SKU 비활성, 판매 정지까지 제재합니다.",
+      "sources": [
+        "https://sellerportal.newegg.com/selleracademy/knowledge-base/miscategorized-sku-policy"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "A201": {
+      "kind": "assumption",
+      "claim": "운영 검수는 근무일마다 8/24/56인시(1/3/7명분), 실제로 판정하는 시간은 85/80/70%, 주 5일입니다.",
+      "basis": "라벨 한 건의 시간과 시급은 CC1 A14를 그대로 쓰고, 휴식과 교육과 회의로 15/20/30%를 뺐습니다. 인원은 계획 부하가 0.85를 넘지 않게 정했습니다."
+    },
+    "A202": {
+      "kind": "assumption",
+      "claim": "검수의 10/15/20%를 두 사람이 따로 보고, 5%는 정답을 아는 확인 문제입니다. kappa는 0.80 이상을 요구합니다.",
+      "basis": "어려운 상품에서 운영자 정확도가 83.0%였으므로(V205) 한 사람의 답만으로 확정하지 않습니다. 비율은 실제 일치율을 본 뒤 조정합니다."
+    },
+    "A203": {
+      "kind": "assumption",
+      "claim": "무작위 감사는 주 500건, 승격용 검수는 월평균 800/1,000/1,500건, 정답 갱신은 분기가 아니라 증류 주기마다 1,000건입니다.",
+      "basis": "주 500건이면 4주 2,000건이고, 보수에서도 T2 승인분이 1,240건이라 정밀도 하한 0.90을 판정하는 데 필요한 927건을 넘습니다. 승격은 분기에 한 번이고 한 번에 약 2,310건(갈린 상품 1,077건, T2 감사 1,000건, 대분류 보충 약 230건)이라 월 770건입니다. 대분류 크기가 Zipf처럼 치우치면 보충이 약 910건으로 늘어 월 약 1,000건입니다."
+    },
+    "A204": {
+      "kind": "assumption",
+      "claim": "오분류 CS 신고는 새 상품의 0.05/0.1/0.2%입니다.",
+      "basis": "공개 수치가 없습니다. PH1에서 지금 서비스의 신고율을 재어 바꿉니다."
+    },
+    "A205": {
+      "kind": "assumption",
+      "claim": "신규 leaf의 감사는 월 300/1,000/2,000건입니다.",
+      "basis": "분기에 leaf 60/150/600개가 바뀔 때 평가 표본 재라벨에 약 120/375/1,800건, 나머지로 leaf마다 약 13/17/7건을 감사합니다. 보수는 하한 0.80을 확인하는 데 필요한 14건보다 적으므로 노출이 많은 leaf부터 보고, 감사하지 못한 상품은 부모 카테고리로 보입니다."
+    },
+    "A206": {
+      "kind": "assumption",
+      "claim": "Active Learning 표본은 새 상품의 0.1/0.2/0.3%를 사람이 봅니다.",
+      "basis": "공개 실험은 클래스가 6개 이하라(V203) 비율을 그대로 옮기지 않고, 검수 여력 안에서 정했습니다. 나머지는 교사 모델이 라벨합니다."
+    },
+    "A207": {
+      "kind": "assumption",
+      "claim": "셀러가 제안을 고치는 비율은 10/15/25%, 그 가운데 2%를 감사합니다.",
+      "basis": "기본값은 Shopify 판매자가 예측의 85%를 받아들인 사실(V18)에서 왔습니다. 한국어와 우리 셀러에서 낮을 수 있어 보수는 25%로 잡았습니다."
+    },
+    "A208": {
+      "kind": "assumption",
+      "claim": "상품 하나는 하루 평균 5/2/1번 노출되고, 노출당 클릭률은 5/3/2%, 클릭당 구매 전환율은 2.66/2.12/1.40%입니다.",
+      "basis": "클릭률의 기본값은 공개 로그(V209)보다, 전환율의 기본값은 세션 전환율(V208)과 같게 두었습니다. 노출 수는 공개 수치가 없습니다. PH1에서 재어 표본 수를 다시 계산합니다."
+    },
+    "A209": {
+      "kind": "assumption",
+      "claim": "같은 상품의 노출끼리 결과가 닮은 정도(급내 상관)는 0.02/0.05/0.10입니다.",
+      "basis": "상품 단위로 나누므로 노출을 독립으로 세면 표본을 부풀립니다. PH1의 A/A 비교로 다시 잽니다."
+    },
+    "A210": {
+      "kind": "assumption",
+      "claim": "증류 한 번이 남은 격차의 60/50/30%를 줄이고, T3와 T4 진입은 처음의 60/70/85% 아래로는 내려가지 않으며, 학습을 쉬면 줄어든 격차가 달마다 0/1/3% 되돌아갑니다.",
+      "basis": "CC1의 실측(V28)에서 첫 학습은 Recall@24를 10.9%p 올렸지만 같은 라벨로 더 길게 학습하면 1.2%p만 더 올랐습니다. 효과가 갈수록 줄어드는 모양을 쓰고, 바닥은 기본의 T4 진입 0.084가 CC1 낙관값 0.06보다 높도록 잡았습니다."
+    },
+    "A211": {
+      "kind": "assumption",
+      "claim": "증류 한 번은 상품 50만/100만/150만 건을 2/2/3 epoch씩 1/2/2회 학습하고, 새로 4만/6만/10만 건을 교사 모델로 라벨합니다.",
+      "basis": "CC1 A09의 회당 200만 건, 4 epoch 상한 안입니다. 처음부터 다시 학습하지 않고 쓰던 T1에서 이어 학습합니다."
+    },
+    "A212": {
+      "kind": "assumption",
+      "claim": "카나리의 쌍비교 기록은 3만/5만/8만 건, 증류 뒤 다시 판정하는 상품은 카탈로그의 1/2/4%입니다. 다시 고른 상품은 평균보다 T3와 T4에 1/1.5/2배 자주 들어가고, 증류 예비비는 10/20/25%입니다.",
+      "basis": "다시 고르는 상품은 확신이 낮거나 답이 갈린 것이라 평균 단가(CC2 rerun)보다 비쌉니다. 예비비는 CC2 A114와 같습니다."
+    },
+    "A213": {
+      "kind": "assumption",
+      "claim": "분기마다 leaf 60/150/600개가 바뀝니다. 바뀐 leaf는 평균보다 1/1.5/2배 자주 후보에 나오고, 한 상품의 후보에 바뀐 leaf가 4/2/1개씩 함께 나옵니다.",
+      "basis": "보수는 Shopify의 월평균 183개(V201)보다 많은 월 200개입니다. leaf 하나는 평균 상품의 24/10,000에서 후보가 됩니다. 실제 비율은 재검색(CPU 약 21분)으로 비용을 쓰기 전에 압니다."
+    }
+  },
+  "derived": {
+    "units": {
+      "hitl.labels_per_item": "labels/product",
+      "hitl.capacity_items_day": "products/workday",
+      "hitl.random_audit_month": "products/month",
+      "hitl.release_check_month": "products/month",
+      "hitl.cs_ticket_month": "products/month",
+      "hitl.new_leaf_month": "products/month",
+      "hitl.t5_month": "products/month",
+      "hitl.active_learning_month": "products/month",
+      "hitl.seller_audit_month": "products/month",
+      "hitl.mandatory_month": "products/month",
+      "hitl.elastic_month": "products/month",
+      "hitl.capacity_month": "products/month",
+      "hitl.load": "ratio",
+      "hitl.mandatory_load": "ratio",
+      "hitl.required_hours_per_day": "hour/workday",
+      "hitl.cost_krw_month": "KRW/month",
+      "reprocess.hard_usd_per_million": "USD",
+      "distill.train_usd": "USD",
+      "distill.label_usd": "USD",
+      "distill.evaluate_usd": "USD",
+      "distill.compare_usd": "USD",
+      "distill.reprocess_usd": "USD",
+      "distill.gold_krw": "KRW",
+      "distill.cycle_krw": "KRW",
+      "distill.max_saving_krw_month": "KRW/month",
+      "distill.residual_month12": "ratio",
+      "distill.saving_krw_month12": "KRW/month",
+      "distill.t3_entry_month12": "ratio",
+      "distill.t4_entry_month12": "ratio",
+      "distill.accuracy_month12": "ratio",
+      "distill.breakeven_products_month": "products/month",
+      "taxonomy.affected_ratio": "ratio",
+      "taxonomy.affected_products": "products",
+      "taxonomy.release_usd": "USD",
+      "taxonomy.full_usd": "USD",
+      "taxonomy.saving_ratio": "ratio",
+      "taxonomy.release_hours": "hour",
+      "taxonomy.full_hours": "hour",
+      "drift.probe_usd_month": "USD/month",
+      "ops.inference_krw_month": "KRW/month",
+      "ops.distill_krw_month": "KRW/month",
+      "ops.taxonomy_krw_month": "KRW/month",
+      "ops.probe_krw_month": "KRW/month",
+      "ops.total_krw_month": "KRW/month",
+      "time.first_release_days": "day"
+    },
+    "optimistic": {
+      "hitl.labels_per_item": 1.165,
+      "hitl.capacity_items_day": 466.9528,
+      "hitl.random_audit_month": 2166.6667,
+      "hitl.release_check_month": 800,
+      "hitl.cs_ticket_month": 500,
+      "hitl.new_leaf_month": 300,
+      "hitl.t5_month": 1000,
+      "hitl.active_learning_month": 1000,
+      "hitl.seller_audit_month": 2000,
+      "hitl.mandatory_month": 3766.6667,
+      "hitl.elastic_month": 4000,
+      "hitl.capacity_month": 10117.3104,
+      "hitl.load": 0.7677,
+      "hitl.mandatory_load": 0.3723,
+      "hitl.required_hours_per_day": 7.225,
+      "hitl.cost_krw_month": 3466666.6667,
+      "reprocess.hard_usd_per_million": 878.7642,
+      "distill.train_usd": 41.728,
+      "distill.label_usd": 62.012,
+      "distill.evaluate_usd": 59.6427,
+      "distill.compare_usd": 70.7575,
+      "distill.reprocess_usd": 72.4639,
+      "distill.gold_krw": 400000,
+      "distill.cycle_krw": 912170.4702,
+      "distill.max_saving_krw_month": 334859.9673,
+      "distill.residual_month12": 0.664,
+      "distill.saving_krw_month12": 281282.3725,
+      "distill.t3_entry_month12": 0.093,
+      "distill.t4_entry_month12": 0.0398,
+      "distill.accuracy_month12": 0.9346,
+      "distill.breakeven_products_month": 378338.277,
+      "taxonomy.affected_ratio": 0.036,
+      "taxonomy.affected_products": 180000,
+      "taxonomy.release_usd": 158.1776,
+      "taxonomy.full_usd": 4393.8211,
+      "taxonomy.saving_ratio": 0.964,
+      "taxonomy.release_hours": 26.2891,
+      "taxonomy.full_hours": 34.0301,
+      "drift.probe_usd_month": 19.0578,
+      "ops.inference_krw_month": 4542938.2721,
+      "ops.distill_krw_month": 152028.4117,
+      "ops.taxonomy_krw_month": 73816.1951,
+      "ops.probe_krw_month": 26680.8795,
+      "ops.total_krw_month": 7980848.0525,
+      "time.first_release_days": 112.8346
+    },
+    "base": {
+      "hitl.labels_per_item": 1.2225,
+      "hitl.capacity_items_day": 942.3313,
+      "hitl.random_audit_month": 2166.6667,
+      "hitl.release_check_month": 1000,
+      "hitl.cs_ticket_month": 1000,
+      "hitl.new_leaf_month": 1000,
+      "hitl.t5_month": 5000,
+      "hitl.active_learning_month": 2000,
+      "hitl.seller_audit_month": 3000,
+      "hitl.mandatory_month": 5166.6667,
+      "hitl.elastic_month": 10000,
+      "hitl.capacity_month": 20417.1779,
+      "hitl.load": 0.7428,
+      "hitl.mandatory_load": 0.2531,
+      "hitl.required_hours_per_day": 20.9743,
+      "hitl.cost_krw_month": 10400000,
+      "reprocess.hard_usd_per_million": 3144.7787,
+      "distill.train_usd": 576.1343,
+      "distill.label_usd": 167.016,
+      "distill.evaluate_usd": 106.4332,
+      "distill.compare_usd": 224.7351,
+      "distill.reprocess_usd": 444.6396,
+      "distill.gold_krw": 583333.3333,
+      "distill.cycle_krw": 3342987.4161,
+      "distill.max_saving_krw_month": 803409.8151,
+      "distill.residual_month12": 0.7902,
+      "distill.saving_krw_month12": 561848.2554,
+      "distill.t3_entry_month12": 0.2055,
+      "distill.t4_entry_month12": 0.0948,
+      "distill.accuracy_month12": 0.8943,
+      "distill.breakeven_products_month": 732472.6973,
+      "taxonomy.affected_ratio": 0.27,
+      "taxonomy.affected_products": 1350000,
+      "taxonomy.release_usd": 4245.4512,
+      "taxonomy.full_usd": 11106.5956,
+      "taxonomy.saving_ratio": 0.6178,
+      "taxonomy.release_hours": 35.3751,
+      "taxonomy.full_hours": 48.4139,
+      "drift.probe_usd_month": 28.8359,
+      "ops.inference_krw_month": 9685338.0081,
+      "ops.distill_krw_month": 557164.5693,
+      "ops.taxonomy_krw_month": 2051968.084,
+      "ops.probe_krw_month": 41812.0569,
+      "ops.total_krw_month": 22174434.4629,
+      "time.first_release_days": 125.0172
+    },
+    "conservative": {
+      "hitl.labels_per_item": 1.28,
+      "hitl.capacity_items_day": 1837.5,
+      "hitl.random_audit_month": 2166.6667,
+      "hitl.release_check_month": 1500,
+      "hitl.cs_ticket_month": 2000,
+      "hitl.new_leaf_month": 2000,
+      "hitl.t5_month": 14000,
+      "hitl.active_learning_month": 3000,
+      "hitl.seller_audit_month": 5000,
+      "hitl.mandatory_month": 7666.6667,
+      "hitl.elastic_month": 22000,
+      "hitl.capacity_month": 39812.5,
+      "hitl.load": 0.7452,
+      "hitl.mandatory_load": 0.1926,
+      "hitl.required_hours_per_day": 49.0929,
+      "hitl.cost_krw_month": 24266666.6667,
+      "reprocess.hard_usd_per_million": 5912.5228,
+      "distill.train_usd": 2430.5664,
+      "distill.label_usd": 415.85,
+      "distill.evaluate_usd": 142.7571,
+      "distill.compare_usd": 423.1945,
+      "distill.reprocess_usd": 1507.909,
+      "distill.gold_krw": 633333.3333,
+      "distill.cycle_krw": 10386206.8515,
+      "distill.max_saving_krw_month": 637009.1694,
+      "distill.residual_month12": 0.9388,
+      "distill.saving_krw_month12": 259793.6806,
+      "distill.t3_entry_month12": 0.3568,
+      "distill.t4_entry_month12": 0.122,
+      "distill.accuracy_month12": 0.8334,
+      "distill.breakeven_products_month": 5325571.0587,
+      "taxonomy.affected_ratio": 1,
+      "taxonomy.affected_products": 5000000,
+      "taxonomy.release_usd": 15951.307,
+      "taxonomy.full_usd": 15951.307,
+      "taxonomy.saving_ratio": 0,
+      "taxonomy.release_hours": 61.0174,
+      "taxonomy.full_hours": 61.0174,
+      "drift.probe_usd_month": 37.0496,
+      "ops.inference_krw_month": 13766245.2115,
+      "ops.distill_krw_month": 1731034.4752,
+      "ops.taxonomy_krw_month": 8294679.6605,
+      "ops.probe_krw_month": 57797.4107,
+      "ops.total_krw_month": 47856629.7439,
+      "time.first_release_days": 130.2091
+    }
+  },
+  "experiment_cases": {
+    "first": {
+      "optimistic": {
+        "S1": {
+          "seller_edit": {
+            "need": 9839,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.2053
+          },
+          "cs_report": {
+            "need": 87409,
+            "have": 52333.3333,
+            "decidable": false,
+            "detectable_relative": 0.6462
+          },
+          "ctr": {
+            "need": 230776,
+            "have": 1072368.4211,
+            "decidable": true,
+            "detectable_relative": 0.0139
+          },
+          "cvr": {
+            "need": 160011,
+            "have": 88248.5632,
+            "decidable": false,
+            "detectable_relative": 0.0673
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 10253,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0663
+          },
+          "cs_report": {
+            "need": 91089,
+            "have": 273333.3333,
+            "decidable": true,
+            "detectable_relative": 0.2886
+          },
+          "ctr": {
+            "need": 240493,
+            "have": 7839052.2876,
+            "decidable": true,
+            "detectable_relative": 0.0053
+          },
+          "cvr": {
+            "need": 166748,
+            "have": 873563.2184,
+            "decidable": true,
+            "detectable_relative": 0.0218
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 12175,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0361
+          },
+          "cs_report": {
+            "need": 108168,
+            "have": 1093333.3333,
+            "decidable": true,
+            "detectable_relative": 0.1573
+          },
+          "ctr": {
+            "need": 285586,
+            "have": 31356209.1503,
+            "decidable": true,
+            "detectable_relative": 0.0029
+          },
+          "cvr": {
+            "need": 198014,
+            "have": 3494252.8736,
+            "decidable": true,
+            "detectable_relative": 0.0119
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 19480,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0289
+          },
+          "cs_report": {
+            "need": 173069,
+            "have": 2733333.3333,
+            "decidable": true,
+            "detectable_relative": 0.1258
+          },
+          "ctr": {
+            "need": 456937,
+            "have": 78390522.8758,
+            "decidable": true,
+            "detectable_relative": 0.0023
+          },
+          "cvr": {
+            "need": 316822,
+            "have": 8735632.1839,
+            "decidable": true,
+            "detectable_relative": 0.0095
+          }
+        }
+      },
+      "base": {
+        "S1": {
+          "seller_edit": {
+            "need": 6195,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.1629
+          },
+          "cs_report": {
+            "need": 43683,
+            "have": 52333.3333,
+            "decidable": true,
+            "detectable_relative": 0.4568
+          },
+          "ctr": {
+            "need": 392724,
+            "have": 436806.5268,
+            "decidable": true,
+            "detectable_relative": 0.0284
+          },
+          "cvr": {
+            "need": 201882,
+            "have": 21490,
+            "decidable": false,
+            "detectable_relative": 0.1533
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 6456,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0526
+          },
+          "cs_report": {
+            "need": 45522,
+            "have": 273333.3333,
+            "decidable": true,
+            "detectable_relative": 0.204
+          },
+          "ctr": {
+            "need": 409260,
+            "have": 3176703.2022,
+            "decidable": true,
+            "detectable_relative": 0.0108
+          },
+          "cvr": {
+            "need": 210383,
+            "have": 219800,
+            "decidable": true,
+            "detectable_relative": 0.0489
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 7666,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0287
+          },
+          "cs_report": {
+            "need": 54057,
+            "have": 1093333.3333,
+            "decidable": true,
+            "detectable_relative": 0.1112
+          },
+          "ctr": {
+            "need": 485996,
+            "have": 12706812.8089,
+            "decidable": true,
+            "detectable_relative": 0.0059
+          },
+          "cvr": {
+            "need": 249829,
+            "have": 879200,
+            "decidable": true,
+            "detectable_relative": 0.0267
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 12266,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0229
+          },
+          "cs_report": {
+            "need": 86491,
+            "have": 2733333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0889
+          },
+          "ctr": {
+            "need": 777594,
+            "have": 31767032.0224,
+            "decidable": true,
+            "detectable_relative": 0.0047
+          },
+          "cvr": {
+            "need": 399727,
+            "have": 2198000,
+            "decidable": true,
+            "detectable_relative": 0.0213
+          }
+        }
+      },
+      "conservative": {
+        "S1": {
+          "seller_edit": {
+            "need": 3280,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.1186
+          },
+          "cs_report": {
+            "need": 21820,
+            "have": 52333.3333,
+            "decidable": true,
+            "detectable_relative": 0.3228
+          },
+          "ctr": {
+            "need": 595159,
+            "have": 225283.3333,
+            "decidable": false,
+            "detectable_relative": 0.0488
+          },
+          "cvr": {
+            "need": 307956,
+            "have": 7163.3333,
+            "decidable": false,
+            "detectable_relative": 0.3278
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 3418,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0383
+          },
+          "cs_report": {
+            "need": 22738,
+            "have": 273333.3333,
+            "decidable": true,
+            "detectable_relative": 0.1442
+          },
+          "ctr": {
+            "need": 620219,
+            "have": 1623822.4638,
+            "decidable": true,
+            "detectable_relative": 0.0185
+          },
+          "cvr": {
+            "need": 320923,
+            "have": 73266.6667,
+            "decidable": false,
+            "detectable_relative": 0.1046
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 4059,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0209
+          },
+          "cs_report": {
+            "need": 27002,
+            "have": 1093333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0786
+          },
+          "ctr": {
+            "need": 736510,
+            "have": 6495289.8551,
+            "decidable": true,
+            "detectable_relative": 0.0101
+          },
+          "cvr": {
+            "need": 381096,
+            "have": 293066.6667,
+            "decidable": false,
+            "detectable_relative": 0.057
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 6494,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0167
+          },
+          "cs_report": {
+            "need": 43203,
+            "have": 2733333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0629
+          },
+          "ctr": {
+            "need": 1178415,
+            "have": 16238224.6377,
+            "decidable": true,
+            "detectable_relative": 0.0081
+          },
+          "cvr": {
+            "need": 609753,
+            "have": 732666.6667,
+            "decidable": true,
+            "detectable_relative": 0.0456
+          }
+        }
+      }
+    },
+    "later": {
+      "optimistic": {
+        "S1": {
+          "seller_edit": {
+            "need": 9839,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.2053
+          },
+          "cs_report": {
+            "need": 87409,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 3.0603
+          },
+          "ctr": {
+            "need": 230776,
+            "have": 30701.7544,
+            "decidable": false,
+            "detectable_relative": 0.0822
+          },
+          "cvr": {
+            "need": 160011,
+            "have": 2041.6667,
+            "decidable": false,
+            "detectable_relative": 0.4426
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 10253,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0663
+          },
+          "cs_report": {
+            "need": 91089,
+            "have": 23333.3333,
+            "decidable": false,
+            "detectable_relative": 0.9879
+          },
+          "ctr": {
+            "need": 240493,
+            "have": 486111.1111,
+            "decidable": true,
+            "detectable_relative": 0.0211
+          },
+          "cvr": {
+            "need": 166748,
+            "have": 40229.8851,
+            "decidable": false,
+            "detectable_relative": 0.1018
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 12175,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0361
+          },
+          "cs_report": {
+            "need": 108168,
+            "have": 93333.3333,
+            "decidable": false,
+            "detectable_relative": 0.5383
+          },
+          "ctr": {
+            "need": 285586,
+            "have": 1944444.4444,
+            "decidable": true,
+            "detectable_relative": 0.0115
+          },
+          "cvr": {
+            "need": 198014,
+            "have": 160919.5402,
+            "decidable": false,
+            "detectable_relative": 0.0555
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 19480,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0289
+          },
+          "cs_report": {
+            "need": 173069,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.4306
+          },
+          "ctr": {
+            "need": 456937,
+            "have": 4861111.1111,
+            "decidable": true,
+            "detectable_relative": 0.0092
+          },
+          "cvr": {
+            "need": 316822,
+            "have": 402298.8506,
+            "decidable": true,
+            "detectable_relative": 0.0444
+          }
+        }
+      },
+      "base": {
+        "S1": {
+          "seller_edit": {
+            "need": 6195,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.1629
+          },
+          "cs_report": {
+            "need": 43683,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 2.1634
+          },
+          "ctr": {
+            "need": 392724,
+            "have": 12564.1026,
+            "decidable": false,
+            "detectable_relative": 0.1677
+          },
+          "cvr": {
+            "need": 201882,
+            "have": 490,
+            "decidable": false,
+            "detectable_relative": 1.0149
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 6456,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0526
+          },
+          "cs_report": {
+            "need": 45522,
+            "have": 23333.3333,
+            "decidable": false,
+            "detectable_relative": 0.6984
+          },
+          "ctr": {
+            "need": 409260,
+            "have": 197979.798,
+            "decidable": false,
+            "detectable_relative": 0.0431
+          },
+          "cvr": {
+            "need": 210383,
+            "have": 9800,
+            "decidable": false,
+            "detectable_relative": 0.2317
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 7666,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0287
+          },
+          "cs_report": {
+            "need": 54057,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.3805
+          },
+          "ctr": {
+            "need": 485996,
+            "have": 791919.1919,
+            "decidable": true,
+            "detectable_relative": 0.0235
+          },
+          "cvr": {
+            "need": 249829,
+            "have": 39200,
+            "decidable": false,
+            "detectable_relative": 0.1262
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 12266,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0229
+          },
+          "cs_report": {
+            "need": 86491,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.3044
+          },
+          "ctr": {
+            "need": 777594,
+            "have": 1979797.9798,
+            "decidable": true,
+            "detectable_relative": 0.0188
+          },
+          "cvr": {
+            "need": 399727,
+            "have": 98000,
+            "decidable": false,
+            "detectable_relative": 0.101
+          }
+        }
+      },
+      "conservative": {
+        "S1": {
+          "seller_edit": {
+            "need": 3280,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 0.1186
+          },
+          "cs_report": {
+            "need": 21820,
+            "have": 2333.3333,
+            "decidable": false,
+            "detectable_relative": 1.529
+          },
+          "ctr": {
+            "need": 595159,
+            "have": 6533.3333,
+            "decidable": false,
+            "detectable_relative": 0.2863
+          },
+          "cvr": {
+            "need": 307956,
+            "have": 163.3333,
+            "decidable": false,
+            "detectable_relative": 2.1711
+          }
+        },
+        "S2": {
+          "seller_edit": {
+            "need": 3418,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0383
+          },
+          "cs_report": {
+            "need": 22738,
+            "have": 23333.3333,
+            "decidable": true,
+            "detectable_relative": 0.4936
+          },
+          "ctr": {
+            "need": 620219,
+            "have": 102083.3333,
+            "decidable": false,
+            "detectable_relative": 0.0739
+          },
+          "cvr": {
+            "need": 320923,
+            "have": 3266.6667,
+            "decidable": false,
+            "detectable_relative": 0.4956
+          }
+        },
+        "S3": {
+          "seller_edit": {
+            "need": 4059,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0209
+          },
+          "cs_report": {
+            "need": 27002,
+            "have": 93333.3333,
+            "decidable": true,
+            "detectable_relative": 0.2689
+          },
+          "ctr": {
+            "need": 736510,
+            "have": 408333.3333,
+            "decidable": false,
+            "detectable_relative": 0.0403
+          },
+          "cvr": {
+            "need": 381096,
+            "have": 13066.6667,
+            "decidable": false,
+            "detectable_relative": 0.27
+          }
+        },
+        "S4": {
+          "seller_edit": {
+            "need": 6494,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.0167
+          },
+          "cs_report": {
+            "need": 43203,
+            "have": 233333.3333,
+            "decidable": true,
+            "detectable_relative": 0.2151
+          },
+          "ctr": {
+            "need": 1178415,
+            "have": 1020833.3333,
+            "decidable": false,
+            "detectable_relative": 0.0322
+          },
+          "cvr": {
+            "need": 609753,
+            "have": 32666.6667,
+            "decidable": false,
+            "detectable_relative": 0.216
+          }
+        }
+      }
+    }
+  },
+  "regression_cases": {
+    "overall": {
+      "margin": 0.01,
+      "have": 18463,
+      "need": 15194
+    },
+    "head": {
+      "margin": 0.02,
+      "have": 12850,
+      "need": 3799
+    },
+    "torso": {
+      "margin": 0.02,
+      "have": 4598,
+      "need": 3799
+    },
+    "tail_few": {
+      "margin": 0.02,
+      "have": 4892,
+      "need": 3799
+    },
+    "category": {
+      "margin": 0.03,
+      "have": 1689,
+      "need": 1689
+    }
+  },
+  "distill_cases": {
+    "300k": {
+      "optimistic": {
+        "one_cycle_payback_months": 16,
+        "default_payback_months": 24,
+        "invest_krw": 1824340.9404,
+        "saving_krw": 2893190.1176,
+        "net_krw": 1068849.1772,
+        "marginal_payback_months": [
+          16,
+          38,
+          95,
+          null
+        ]
+      },
+      "base": {
+        "one_cycle_payback_months": 33,
+        "default_payback_months": null,
+        "invest_krw": 6685974.8322,
+        "saving_krw": 5318809.2937,
+        "net_krw": -1367165.5385,
+        "marginal_payback_months": [
+          33,
+          74,
+          null,
+          null
+        ]
+      },
+      "conservative": {
+        "one_cycle_payback_months": null,
+        "default_payback_months": null,
+        "invest_krw": 20772413.7029,
+        "saving_krw": 2131334.5178,
+        "net_krw": -18641079.1851,
+        "marginal_payback_months": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "1m": {
+      "optimistic": {
+        "one_cycle_payback_months": 5,
+        "default_payback_months": 9,
+        "invest_krw": 1824340.9404,
+        "saving_krw": 9643967.0586,
+        "net_krw": 7819626.1182,
+        "marginal_payback_months": [
+          5,
+          12,
+          29,
+          71
+        ]
+      },
+      "base": {
+        "one_cycle_payback_months": 9,
+        "default_payback_months": 14,
+        "invest_krw": 6685974.8322,
+        "saving_krw": 17729364.3122,
+        "net_krw": 11043389.4801,
+        "marginal_payback_months": [
+          9,
+          18,
+          32,
+          53
+        ]
+      },
+      "conservative": {
+        "one_cycle_payback_months": null,
+        "default_payback_months": null,
+        "invest_krw": 20772413.7029,
+        "saving_krw": 7104448.3928,
+        "net_krw": -13667965.3102,
+        "marginal_payback_months": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "3m": {
+      "optimistic": {
+        "one_cycle_payback_months": 2,
+        "default_payback_months": 2,
+        "invest_krw": 1824340.9404,
+        "saving_krw": 28931901.1757,
+        "net_krw": 27107560.2353,
+        "marginal_payback_months": [
+          2,
+          4,
+          10,
+          24
+        ]
+      },
+      "base": {
+        "one_cycle_payback_months": 3,
+        "default_payback_months": 3,
+        "invest_krw": 6685974.8322,
+        "saving_krw": 53188092.9367,
+        "net_krw": 46502118.1046,
+        "marginal_payback_months": [
+          3,
+          6,
+          10,
+          15
+        ]
+      },
+      "conservative": {
+        "one_cycle_payback_months": 26,
+        "default_payback_months": 35,
+        "invest_krw": 20772413.7029,
+        "saving_krw": 21313345.1783,
+        "net_krw": 540931.4754,
+        "marginal_payback_months": [
+          26,
+          43,
+          76,
+          null
+        ]
+      }
+    },
+    "10m": {
+      "optimistic": {
+        "one_cycle_payback_months": 1,
+        "default_payback_months": 1,
+        "invest_krw": 1824340.9404,
+        "saving_krw": 96439670.5858,
+        "net_krw": 94615329.6454,
+        "marginal_payback_months": [
+          1,
+          2,
+          3,
+          8
+        ]
+      },
+      "base": {
+        "one_cycle_payback_months": 1,
+        "default_payback_months": 1,
+        "invest_krw": 6685974.8322,
+        "saving_krw": 177293643.1225,
+        "net_krw": 170607668.2903,
+        "marginal_payback_months": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "conservative": {
+        "one_cycle_payback_months": 6,
+        "default_payback_months": 10,
+        "invest_krw": 20772413.7029,
+        "saving_krw": 71044483.9278,
+        "net_krw": 50272070.2249,
+        "marginal_payback_months": [
+          6,
+          9,
+          11,
+          13
+        ]
+      }
+    }
+  },
+  "queue_cases": {
+    "QC01": {
+      "scenario": "optimistic",
+      "change": "계획",
+      "args": {},
+      "max_backlog": 247.6712,
+      "end_backlog": 247.6712,
+      "mandatory_wait_days": 0.5304,
+      "admitted_ratio": 0.989,
+      "growth_per_day": 0
+    },
+    "QC02": {
+      "scenario": "base",
+      "change": "계획",
+      "args": {},
+      "max_backlog": 339.726,
+      "end_backlog": 339.726,
+      "mandatory_wait_days": 0.3605,
+      "admitted_ratio": 0.989,
+      "growth_per_day": 0
+    },
+    "QC03": {
+      "scenario": "conservative",
+      "change": "계획",
+      "args": {},
+      "max_backlog": 504.1096,
+      "end_backlog": 504.1096,
+      "mandatory_wait_days": 0.2743,
+      "admitted_ratio": 0.989,
+      "growth_per_day": 0
+    },
+    "QC04": {
+      "scenario": "base",
+      "change": "14일 동안 유입 3배",
+      "args": {
+        "arrival": [
+          60,
+          14,
+          3
+        ]
+      },
+      "max_backlog": 1019.1781,
+      "end_backlog": 339.726,
+      "mandatory_wait_days": 1.0815,
+      "admitted_ratio": 0.8157,
+      "growth_per_day": 0
+    },
+    "QC05": {
+      "scenario": "conservative",
+      "change": "14일 동안 유입 3배",
+      "args": {
+        "arrival": [
+          60,
+          14,
+          3
+        ]
+      },
+      "max_backlog": 1512.3288,
+      "end_backlog": 504.1096,
+      "mandatory_wait_days": 0.823,
+      "admitted_ratio": 0.8311,
+      "growth_per_day": 0
+    },
+    "QC06": {
+      "scenario": "base",
+      "change": "14일 동안 인원 절반",
+      "args": {
+        "staff": [
+          60,
+          14,
+          0.5
+        ]
+      },
+      "max_backlog": 339.726,
+      "end_backlog": 339.726,
+      "mandatory_wait_days": 0.721,
+      "admitted_ratio": 0.9467,
+      "growth_per_day": 0
+    },
+    "QC07": {
+      "scenario": "conservative",
+      "change": "14일 동안 유입 3배와 인원 절반",
+      "args": {
+        "arrival": [
+          60,
+          14,
+          3
+        ],
+        "staff": [
+          60,
+          14,
+          0.5
+        ]
+      },
+      "max_backlog": 2211.7295,
+      "end_backlog": 504.1096,
+      "mandatory_wait_days": 2.4073,
+      "admitted_ratio": 0.7859,
+      "growth_per_day": 0
+    },
+    "QC08": {
+      "scenario": "base",
+      "change": "월 300만 건, 인원 그대로",
+      "args": {
+        "volume": 3000000
+      },
+      "max_backlog": 471.2329,
+      "end_backlog": 471.2329,
+      "mandatory_wait_days": 0.5001,
+      "admitted_ratio": 0.3438,
+      "growth_per_day": 0
+    },
+    "QC09": {
+      "scenario": "conservative",
+      "change": "월 1,000만 건, 인원 그대로",
+      "args": {
+        "volume": 10000000
+      },
+      "max_backlog": 1687.6712,
+      "end_backlog": 1687.6712,
+      "mandatory_wait_days": 0.9185,
+      "admitted_ratio": 0.0441,
+      "growth_per_day": 0
+    },
+    "QC10": {
+      "scenario": "base",
+      "change": "수문을 끄고 T5를 모두 넣음",
+      "args": {
+        "guarded": false,
+        "elastic_all_t5": true
+      },
+      "max_backlog": 237507.8914,
+      "end_backlog": 237507.8914,
+      "mandatory_wait_days": 0.3605,
+      "admitted_ratio": 1,
+      "growth_per_day": 1304.9884
+    },
+    "QC11": {
+      "scenario": "conservative",
+      "change": "수문을 끄고 T5를 모두 넣음",
+      "args": {
+        "guarded": false,
+        "elastic_all_t5": true
+      },
+      "max_backlog": 273716.7808,
+      "end_backlog": 273716.7808,
+      "mandatory_wait_days": 0.2743,
+      "admitted_ratio": 1,
+      "growth_per_day": 1503.9384
+    },
+    "QC12": {
+      "scenario": "base",
+      "change": "수문을 끄고 월 300만 건",
+      "args": {
+        "guarded": false,
+        "volume": 3000000
+      },
+      "max_backlog": 99885.9736,
+      "end_backlog": 99885.9736,
+      "mandatory_wait_days": 0.5001,
+      "admitted_ratio": 1,
+      "growth_per_day": 548.824
+    }
+  },
+  "taxonomy_cases": {
+    "1": {
+      "optimistic": {
+        "affected_ratio": 0.0006,
+        "affected_products": 3000,
+        "release_usd": 2.6363,
+        "full_usd": 4393.8211,
+        "saving_ratio": 0.9994,
+        "release_hours": 26.0048,
+        "full_hours": 34.0301
+      },
+      "base": {
+        "affected_ratio": 0.0018,
+        "affected_products": 9000,
+        "release_usd": 28.303,
+        "full_usd": 11106.5956,
+        "saving_ratio": 0.9975,
+        "release_hours": 26.5592,
+        "full_hours": 48.4139
+      },
+      "conservative": {
+        "affected_ratio": 0.0048,
+        "affected_products": 24000,
+        "release_usd": 141.9005,
+        "full_usd": 15951.307,
+        "saving_ratio": 0.9911,
+        "release_hours": 27.3266,
+        "full_hours": 61.0174
+      }
+    },
+    "10": {
+      "optimistic": {
+        "affected_ratio": 0.006,
+        "affected_products": 30000,
+        "release_usd": 26.3629,
+        "full_usd": 4393.8211,
+        "saving_ratio": 0.994,
+        "release_hours": 26.0482,
+        "full_hours": 34.0301
+      },
+      "base": {
+        "affected_ratio": 0.018,
+        "affected_products": 90000,
+        "release_usd": 283.0301,
+        "full_usd": 11106.5956,
+        "saving_ratio": 0.9745,
+        "release_hours": 27.0917,
+        "full_hours": 48.4139
+      },
+      "conservative": {
+        "affected_ratio": 0.048,
+        "affected_products": 240000,
+        "release_usd": 1419.0055,
+        "full_usd": 15951.307,
+        "saving_ratio": 0.911,
+        "release_hours": 30.2657,
+        "full_hours": 61.0174
+      }
+    },
+    "60": {
+      "optimistic": {
+        "affected_ratio": 0.036,
+        "affected_products": 180000,
+        "release_usd": 158.1776,
+        "full_usd": 4393.8211,
+        "saving_ratio": 0.964,
+        "release_hours": 26.2891,
+        "full_hours": 34.0301
+      },
+      "base": {
+        "affected_ratio": 0.108,
+        "affected_products": 540000,
+        "release_usd": 1698.1805,
+        "full_usd": 11106.5956,
+        "saving_ratio": 0.8471,
+        "release_hours": 30.05,
+        "full_hours": 48.4139
+      },
+      "conservative": {
+        "affected_ratio": 0.288,
+        "affected_products": 1440000,
+        "release_usd": 8514.0329,
+        "full_usd": 15951.307,
+        "saving_ratio": 0.4662,
+        "release_hours": 46.594,
+        "full_hours": 61.0174
+      }
+    },
+    "150": {
+      "optimistic": {
+        "affected_ratio": 0.09,
+        "affected_products": 450000,
+        "release_usd": 395.4439,
+        "full_usd": 4393.8211,
+        "saving_ratio": 0.91,
+        "release_hours": 26.7227,
+        "full_hours": 34.0301
+      },
+      "base": {
+        "affected_ratio": 0.27,
+        "affected_products": 1350000,
+        "release_usd": 4245.4512,
+        "full_usd": 11106.5956,
+        "saving_ratio": 0.6178,
+        "release_hours": 35.3751,
+        "full_hours": 48.4139
+      },
+      "conservative": {
+        "affected_ratio": 0.72,
+        "affected_products": 3600000,
+        "release_usd": 15951.307,
+        "full_usd": 15951.307,
+        "saving_ratio": 0,
+        "release_hours": 61.0174,
+        "full_hours": 61.0174
+      }
+    },
+    "600": {
+      "optimistic": {
+        "affected_ratio": 0.36,
+        "affected_products": 1800000,
+        "release_usd": 1581.7756,
+        "full_usd": 4393.8211,
+        "saving_ratio": 0.64,
+        "release_hours": 28.8909,
+        "full_hours": 34.0301
+      },
+      "base": {
+        "affected_ratio": 1,
+        "affected_products": 5000000,
+        "release_usd": 11106.5956,
+        "full_usd": 11106.5956,
+        "saving_ratio": 0,
+        "release_hours": 48.4139,
+        "full_hours": 48.4139
+      },
+      "conservative": {
+        "affected_ratio": 1,
+        "affected_products": 5000000,
+        "release_usd": 15951.307,
+        "full_usd": 15951.307,
+        "saving_ratio": 0,
+        "release_hours": 61.0174,
+        "full_hours": 61.0174
+      }
+    }
+  },
+  "stress": {
+    "Z21": {
+      "scenario": "base",
+      "change": "증류 효과가 절반(격차의 25%만 줄임)",
+      "cc1": {},
+      "cc3": {
+        "distill.gap_close_per_cycle": 0.25
+      },
+      "cycle_krw": 3342987.4161,
+      "one_cycle_payback_months": 19,
+      "default_payback_months": 24,
+      "breakeven_products_month": 1464945.3947,
+      "hitl_load": 0.7428,
+      "total_krw_month": 22410400.8693
+    },
+    "Z22": {
+      "scenario": "base",
+      "change": "진입 비율이 처음의 85%에서 멈춤",
+      "cc1": {},
+      "cc3": {
+        "distill.residual_floor": 0.85
+      },
+      "cycle_krw": 3342987.4161,
+      "one_cycle_payback_months": 19,
+      "default_payback_months": 27,
+      "breakeven_products_month": 1464945.3947,
+      "hitl_load": 0.7428,
+      "total_krw_month": 22455358.5906
+    },
+    "Z23": {
+      "scenario": "base",
+      "change": "T4 단가 2배",
+      "cc1": {
+        "price.arbiter_input_per_mtok": 2,
+        "price.arbiter_output_per_mtok": 10
+      },
+      "cc3": {},
+      "cycle_krw": 4333400.9841,
+      "one_cycle_payback_months": 7,
+      "default_payback_months": 11,
+      "breakeven_products_month": 540138.0686,
+      "hitl_load": 0.7428,
+      "total_krw_month": 25338903.3682
+    },
+    "Z24": {
+      "scenario": "base",
+      "change": "T4 단가 절반",
+      "cc1": {
+        "price.arbiter_input_per_mtok": 0.5,
+        "price.arbiter_output_per_mtok": 2.5
+      },
+      "cc3": {},
+      "cycle_krw": 2847780.6321,
+      "one_cycle_payback_months": 13,
+      "default_payback_months": 19,
+      "breakeven_products_month": 1004656.8157,
+      "hitl_load": 0.7428,
+      "total_krw_month": 20592200.0103
+    },
+    "Z25": {
+      "scenario": "base",
+      "change": "라벨 한 건에 2분",
+      "cc1": {
+        "human.minutes_per_label": 2
+      },
+      "cc3": {},
+      "cycle_krw": 4042987.4161,
+      "one_cycle_payback_months": 11,
+      "default_payback_months": 17,
+      "breakeven_products_month": 885847.7551,
+      "hitl_load": 1.4857,
+      "total_krw_month": 22291101.1296
+    },
+    "Z26": {
+      "scenario": "base",
+      "change": "분기마다 leaf 600개 변경",
+      "cc1": {},
+      "cc3": {
+        "taxonomy.changed_leaves_per_quarter": 600
+      },
+      "cycle_krw": 3342987.4161,
+      "one_cycle_payback_months": 9,
+      "default_payback_months": 14,
+      "breakeven_products_month": 732472.6973,
+      "hitl_load": 0.7428,
+      "total_krw_month": 25490654.2407
+    },
+    "Z27": {
+      "scenario": "conservative",
+      "change": "검수 인원 절반(28인시)",
+      "cc1": {},
+      "cc3": {
+        "hitl.hours_per_day": 28
+      },
+      "cycle_krw": 10386206.8515,
+      "one_cycle_payback_months": null,
+      "default_payback_months": null,
+      "breakeven_products_month": 5325571.0587,
+      "hitl_load": 1.4903,
+      "total_krw_month": 35723296.4106
+    },
+    "Z28": {
+      "scenario": "conservative",
+      "change": "가벼운 증류(50만 건, 2 epoch, 1회, 재판정 1%)",
+      "cc1": {},
+      "cc3": {
+        "distill.examples": 500000,
+        "distill.epochs": 2,
+        "distill.runs": 1,
+        "distill.reprocess_ratio": 0.01
+      },
+      "cycle_krw": 4443812.1679,
+      "one_cycle_payback_months": null,
+      "default_payback_months": null,
+      "breakeven_products_month": 2278583.299,
+      "hitl_load": 0.7452,
+      "total_krw_month": 46866230.63
+    },
+    "Z29": {
+      "scenario": "conservative",
+      "change": "Z28에 격차 50% 감소를 더함",
+      "cc1": {},
+      "cc3": {
+        "distill.examples": 500000,
+        "distill.epochs": 2,
+        "distill.runs": 1,
+        "distill.reprocess_ratio": 0.01,
+        "distill.gap_close_per_cycle": 0.5
+      },
+      "cycle_krw": 4443812.1679,
+      "one_cycle_payback_months": 18,
+      "default_payback_months": 28,
+      "breakeven_products_month": 1367149.9794,
+      "hitl_load": 0.7452,
+      "total_krw_month": 46738600.1982
+    },
+    "Z30": {
+      "scenario": "base",
+      "change": "환율 1,700원",
+      "cc1": {
+        "fx.usd_krw": 1700
+      },
+      "cc3": {},
+      "cycle_krw": 3798674.9016,
+      "one_cycle_payback_months": 9,
+      "default_payback_months": 14,
+      "breakeven_products_month": 709917.5418,
+      "hitl_load": 0.7428,
+      "total_krw_month": 24184394.4278
+    }
+  }
+}
