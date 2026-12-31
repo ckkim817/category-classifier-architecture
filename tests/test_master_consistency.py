@@ -796,7 +796,7 @@ READING_RULES = (
     ("16.6시간", "21.7시간", "CC2의 값을 씁니다"),
     ("CC1 15.2절", "언제나 CC3의 뜻입니다"),
     ("0.92", "PG12", "0.90", "RT03"),
-    ("0.9076", "G3", "0.94와 견줍니다"),
+    ("0.9076", "G3", "0.94와 비교합니다"),
     ("첫 출시", "W31", "상시 운영에 씁니다"),
     ("U35", "W07", "씁니다"),
     ("T5만", "CC3의 값만 쓰고"),
@@ -870,7 +870,7 @@ class ContentTest(AuditTest):
     def test_unfavorable_facts(self):
         self.assert_words(section_text("4.5"), ("보수 시나리오의 여유는 599만 원뿐", "1억 원을 넘을 수 있습니다"))
         self.assert_words(section_text("3.4"), ("실제 데이터로 재기 전의 계획값",))
-        self.assert_words(section_text("7.3"), ("보수에서는 월 100만 건으로는 증류 비용을 되찾지 못하고",))
+        self.assert_words(section_text("7.3"), ("보수에서는 월 100만 건으로는 증류 비용을 회수하지 못하고",))
         self.assert_words(section_text("2.3"), ("두 금액은 더하지 않습니다",))
         self.assert_words(section_text("8.1"), ("전수 처리 예산 1억 원과는 별개입니다",))
 
