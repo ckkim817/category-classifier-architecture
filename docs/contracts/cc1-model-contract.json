@@ -1,0 +1,1549 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "cc1-model-contract",
+  "issue": "CKD-35",
+  "as_of": "2026-12-31",
+  "problem": {
+    "products_total": 5000000,
+    "leaf_classes": 10000,
+    "budget_total_krw": 100000000,
+    "inputs": [
+      "title",
+      "main_image",
+      "detail_text",
+      "detail_images"
+    ]
+  },
+  "tiers": {
+    "T0": {
+      "name": "입력 정리",
+      "primary": null,
+      "fallback": null,
+      "max_candidates": 0,
+      "input_budget_tokens": {},
+      "max_input_tokens": 0,
+      "max_output_tokens": 0,
+      "max_entry_ratio": 1.0,
+      "image_limits": null
+    },
+    "T1": {
+      "name": "후보 생성과 1차 판독",
+      "primary": {
+        "model": "ATH-MaaS/Ovis-VL-Embedding-2B",
+        "family": "qwen",
+        "access": "self_hosted"
+      },
+      "fallback": {
+        "model": "Qwen/Qwen3-VL-Embedding-2B",
+        "family": "qwen",
+        "access": "self_hosted"
+      },
+      "max_candidates": 24,
+      "input_budget_tokens": {
+        "product_text": 512,
+        "main_image": 512
+      },
+      "max_input_tokens": 1024,
+      "max_output_tokens": 0,
+      "max_entry_ratio": 1.0,
+      "image_limits": {
+        "main_image_max_pixels": 524288,
+        "max_tokens_per_image": 512,
+        "max_tiles": 0,
+        "tile_max_width_px": 0,
+        "tile_max_height_px": 0,
+        "api_resolution": null,
+        "tile_overlap_px": 0
+      }
+    },
+    "T2": {
+      "name": "독립 판정",
+      "primary": {
+        "model": "gemini-decision-2",
+        "family": "google",
+        "access": "online_api"
+      },
+      "fallback": {
+        "model": "gpt-6-luna",
+        "family": "openai",
+        "access": "online_api"
+      },
+      "max_candidates": 24,
+      "input_budget_tokens": {
+        "instructions": 400,
+        "product_text": 1000,
+        "main_image": 1120,
+        "candidates": 2160
+      },
+      "max_input_tokens": 4680,
+      "max_output_tokens": 0,
+      "max_entry_ratio": 1.0,
+      "image_limits": {
+        "main_image_max_pixels": 1000000,
+        "max_tokens_per_image": 1120,
+        "max_tiles": 0,
+        "tile_max_width_px": 0,
+        "tile_max_height_px": 0,
+        "api_resolution": "high",
+        "tile_overlap_px": 0
+      }
+    },
+    "T3": {
+      "name": "상세 타일 재판정",
+      "primary": {
+        "model": "gemini-decision-2",
+        "family": "google",
+        "access": "online_api"
+      },
+      "fallback": {
+        "model": "gpt-6-luna",
+        "family": "openai",
+        "access": "online_api"
+      },
+      "max_candidates": 24,
+      "input_budget_tokens": {
+        "instructions": 400,
+        "product_text": 1000,
+        "main_image": 1120,
+        "candidates": 2160,
+        "detail_tiles": 8960
+      },
+      "max_input_tokens": 13640,
+      "max_output_tokens": 0,
+      "max_entry_ratio": 0.4,
+      "image_limits": {
+        "main_image_max_pixels": 1000000,
+        "max_tokens_per_image": 1120,
+        "max_tiles": 8,
+        "tile_max_width_px": 860,
+        "tile_max_height_px": 1200,
+        "api_resolution": "high",
+        "tile_overlap_px": 60
+      }
+    },
+    "T4": {
+      "name": "근거 중재",
+      "primary": {
+        "model": "gpt-6.2-sol",
+        "family": "openai",
+        "access": "batch_api"
+      },
+      "fallback": {
+        "model": "claude-sonnet-5-6",
+        "family": "anthropic",
+        "access": "batch_api"
+      },
+      "max_candidates": 12,
+      "input_budget_tokens": {
+        "instructions": 500,
+        "product_text": 1000,
+        "main_image": 1350,
+        "detail_tiles": 2700,
+        "ocr_text": 1200,
+        "candidates": 1080,
+        "pair_rules": 500
+      },
+      "max_input_tokens": 8330,
+      "max_output_tokens": 1200,
+      "max_entry_ratio": 0.13,
+      "image_limits": {
+        "main_image_max_pixels": 1000000,
+        "max_tokens_per_image": 1350,
+        "max_tiles": 2,
+        "tile_max_width_px": 860,
+        "tile_max_height_px": 1200,
+        "api_resolution": "high",
+        "tile_overlap_px": 60
+      },
+      "ocr": {
+        "primary": {
+          "model": "PaddlePaddle/PaddleOCR-VL-1.8",
+          "family": "baidu",
+          "access": "self_hosted"
+        },
+        "fallback": {
+          "model": "PP-OCRv6_medium",
+          "family": "baidu",
+          "access": "self_hosted"
+        },
+        "max_tiles": 8
+      }
+    },
+    "T5": {
+      "name": "기권과 검수",
+      "primary": null,
+      "fallback": null,
+      "max_candidates": 0,
+      "input_budget_tokens": {},
+      "max_input_tokens": 0,
+      "max_output_tokens": 0,
+      "max_entry_ratio": 1.0,
+      "image_limits": null
+    }
+  },
+  "acceptance": {
+    "floors": {
+      "T2": 0.92,
+      "T3": 0.72,
+      "T4": 0.55
+    },
+    "confidence_level": 0.95,
+    "threshold_grid": {
+      "start": 0.5,
+      "stop": 0.99,
+      "step": 0.01
+    },
+    "ancestor_min_probability": 0.95,
+    "min_examples_for_head": 10
+  },
+  "capacity": {
+    "t1_gpus": 8,
+    "ocr_gpus": 16,
+    "train_gpus": 8,
+    "decision_tokens_per_minute": 60000000,
+    "decision_planned_utilization": 0.7,
+    "t4_batch_window_hours": 24
+  },
+  "training": {
+    "teachers": [
+      {
+        "model": "gpt-6-luna",
+        "family": "openai",
+        "access": "batch_api"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "family": "anthropic",
+        "access": "batch_api"
+      }
+    ],
+    "adjudicator": {
+      "model": "claude-sonnet-5-6",
+      "family": "anthropic",
+      "access": "batch_api"
+    },
+    "teacher_input_budget_tokens": {
+      "instructions": 500,
+      "product_text": 1000,
+      "main_image": 1350,
+      "candidates": 2160
+    },
+    "teacher_max_input_tokens": 5010,
+    "teacher_max_candidates": 60,
+    "definition_max_input_tokens": 1500,
+    "definition_max_output_tokens": 600,
+    "label_pool": {
+      "random": 400000,
+      "per_leaf": 80,
+      "relabel": 300000
+    },
+    "label_weights": {
+      "adjudicated": 1.0,
+      "consensus": 0.7,
+      "weak": 0.3
+    },
+    "loss_weights": {
+      "leaf_ce": 1.0,
+      "hierarchical_ce": 0.3,
+      "contrastive": 0.5
+    },
+    "logit_adjustment_tau": 1.0,
+    "contrastive_temperature": 0.05,
+    "hard_negative_mix": {
+      "sibling": 0.4,
+      "cousin": 0.3,
+      "nearest": 0.3
+    },
+    "gold_split": {
+      "calibration": 5000,
+      "test": 5000,
+      "leaf_uniform": 10000
+    },
+    "synthetic_titles_per_rare_leaf": 20,
+    "brand_dropout": 0.2,
+    "weak_label_max_items": 500000,
+    "pseudo_label_min_precision": 0.95
+  },
+  "parameters": {
+    "fx.usd_krw": {
+      "unit": "KRW/USD",
+      "optimistic": 1400,
+      "base": 1450,
+      "conservative": 1560,
+      "evidence": [
+        "V01",
+        "A01"
+      ]
+    },
+    "run.reprocess_factor": {
+      "unit": "ratio",
+      "optimistic": 1.05,
+      "base": 1.15,
+      "conservative": 1.2,
+      "evidence": [
+        "A02"
+      ]
+    },
+    "run.cap_fill_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.6,
+      "base": 0.8,
+      "conservative": 1,
+      "evidence": [
+        "A03"
+      ]
+    },
+    "route.t2_accept": {
+      "unit": "ratio",
+      "optimistic": 0.86,
+      "base": 0.74,
+      "conservative": 0.62,
+      "evidence": [
+        "V21",
+        "V22",
+        "A04"
+      ]
+    },
+    "route.t3_accept": {
+      "unit": "ratio",
+      "optimistic": 0.08,
+      "base": 0.14,
+      "conservative": 0.25,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "route.t4_accept": {
+      "unit": "ratio",
+      "optimistic": 0.04,
+      "base": 0.07,
+      "conservative": 0.06,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "route.t5_abstain": {
+      "unit": "ratio",
+      "optimistic": 0.02,
+      "base": 0.05,
+      "conservative": 0.07,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "quality.t1_top1": {
+      "unit": "ratio",
+      "optimistic": 0.88,
+      "base": 0.82,
+      "conservative": 0.74,
+      "evidence": [
+        "V18",
+        "V19",
+        "V20",
+        "A06"
+      ]
+    },
+    "quality.recall_at_k": {
+      "unit": "ratio",
+      "optimistic": 0.985,
+      "base": 0.97,
+      "conservative": 0.93,
+      "evidence": [
+        "V15",
+        "V28",
+        "A07"
+      ]
+    },
+    "quality.t2_precision": {
+      "unit": "ratio",
+      "optimistic": 0.95,
+      "base": 0.94,
+      "conservative": 0.93,
+      "evidence": [
+        "V21",
+        "V22",
+        "A04"
+      ]
+    },
+    "quality.t3_precision": {
+      "unit": "ratio",
+      "optimistic": 0.88,
+      "base": 0.84,
+      "conservative": 0.76,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "quality.t4_precision": {
+      "unit": "ratio",
+      "optimistic": 0.76,
+      "base": 0.7,
+      "conservative": 0.6,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "quality.t5_best_guess": {
+      "unit": "ratio",
+      "optimistic": 0.45,
+      "base": 0.4,
+      "conservative": 0.35,
+      "evidence": [
+        "A05"
+      ]
+    },
+    "t1.full_passes": {
+      "unit": "passes",
+      "optimistic": 2,
+      "base": 2,
+      "conservative": 2,
+      "evidence": [
+        "A08"
+      ]
+    },
+    "t1.tokens_per_second_per_gpu": {
+      "unit": "tokens/s",
+      "optimistic": 35000,
+      "base": 20000,
+      "conservative": 10000,
+      "evidence": [
+        "V10",
+        "V17",
+        "A08"
+      ]
+    },
+    "price.gpu_l40s_hour": {
+      "unit": "USD/GPU-hour",
+      "optimistic": 1.17,
+      "base": 2.288,
+      "conservative": 2.288,
+      "evidence": [
+        "V07",
+        "V08"
+      ]
+    },
+    "price.decision_input_per_mtok": {
+      "unit": "USD/1M tokens",
+      "optimistic": 0.1,
+      "base": 0.1,
+      "conservative": 0.1,
+      "evidence": [
+        "V02",
+        "V06"
+      ]
+    },
+    "t3.tiles_per_product": {
+      "unit": "tiles",
+      "optimistic": 4,
+      "base": 6,
+      "conservative": 8,
+      "evidence": [
+        "V25",
+        "A10"
+      ]
+    },
+    "t4.ocr_tiles_per_second_per_gpu": {
+      "unit": "tiles/s",
+      "optimistic": 8.68,
+      "base": 4.34,
+      "conservative": 3.22,
+      "evidence": [
+        "V09",
+        "A11"
+      ]
+    },
+    "price.gpu_a100_hour": {
+      "unit": "USD/GPU-hour",
+      "optimistic": 2.09,
+      "base": 3.8013,
+      "conservative": 3.8013,
+      "evidence": [
+        "V07",
+        "V08"
+      ]
+    },
+    "t4.output_tokens_per_call": {
+      "unit": "tokens",
+      "optimistic": 600,
+      "base": 1000,
+      "conservative": 1200,
+      "evidence": [
+        "A12"
+      ]
+    },
+    "price.arbiter_input_per_mtok": {
+      "unit": "USD/1M tokens",
+      "optimistic": 1,
+      "base": 1,
+      "conservative": 1,
+      "evidence": [
+        "V04",
+        "V05"
+      ]
+    },
+    "price.arbiter_output_per_mtok": {
+      "unit": "USD/1M tokens",
+      "optimistic": 5,
+      "base": 5,
+      "conservative": 5,
+      "evidence": [
+        "V04",
+        "V05"
+      ]
+    },
+    "train.runs": {
+      "unit": "runs",
+      "optimistic": 2,
+      "base": 3,
+      "conservative": 3,
+      "evidence": [
+        "A09"
+      ]
+    },
+    "train.examples_per_run": {
+      "unit": "products",
+      "optimistic": 2000000,
+      "base": 2000000,
+      "conservative": 2000000,
+      "evidence": [
+        "A09"
+      ]
+    },
+    "train.epochs": {
+      "unit": "epochs",
+      "optimistic": 3,
+      "base": 4,
+      "conservative": 4,
+      "evidence": [
+        "A09"
+      ]
+    },
+    "train.tokens_per_second_per_gpu": {
+      "unit": "tokens/s",
+      "optimistic": 20000,
+      "base": 15000,
+      "conservative": 10000,
+      "evidence": [
+        "A09"
+      ]
+    },
+    "price.gpu_h100_hour": {
+      "unit": "USD/GPU-hour",
+      "optimistic": 4.89,
+      "base": 9.4944,
+      "conservative": 9.4944,
+      "evidence": [
+        "V07",
+        "V08"
+      ]
+    },
+    "teacher.pool_items": {
+      "unit": "products",
+      "optimistic": 1500000,
+      "base": 1500000,
+      "conservative": 1500000,
+      "evidence": [
+        "A13"
+      ]
+    },
+    "teacher.models_per_item": {
+      "unit": "models",
+      "optimistic": 2,
+      "base": 2,
+      "conservative": 2,
+      "evidence": [
+        "A13"
+      ]
+    },
+    "teacher.output_tokens_per_call": {
+      "unit": "tokens",
+      "optimistic": 100,
+      "base": 100,
+      "conservative": 150,
+      "evidence": [
+        "A13"
+      ]
+    },
+    "teacher.adjudication_ratio": {
+      "unit": "ratio",
+      "optimistic": 0.15,
+      "base": 0.2,
+      "conservative": 0.25,
+      "evidence": [
+        "A13"
+      ]
+    },
+    "price.teacher_input_per_mtok": {
+      "unit": "USD/1M tokens",
+      "optimistic": 0.05,
+      "base": 0.05,
+      "conservative": 0.05,
+      "evidence": [
+        "V04",
+        "V05"
+      ]
+    },
+    "price.teacher_output_per_mtok": {
+      "unit": "USD/1M tokens",
+      "optimistic": 0.25,
+      "base": 0.25,
+      "conservative": 0.25,
+      "evidence": [
+        "V04",
+        "V05"
+      ]
+    },
+    "definition.calls": {
+      "unit": "calls",
+      "optimistic": 10000,
+      "base": 20000,
+      "conservative": 20000,
+      "evidence": [
+        "A13"
+      ]
+    },
+    "human.gold_items": {
+      "unit": "products",
+      "optimistic": 20000,
+      "base": 20000,
+      "conservative": 20000,
+      "evidence": [
+        "A14"
+      ]
+    },
+    "human.labels_per_gold_item": {
+      "unit": "labels",
+      "optimistic": 1.6,
+      "base": 1.75,
+      "conservative": 1.9,
+      "evidence": [
+        "A14"
+      ]
+    },
+    "human.minutes_per_label": {
+      "unit": "minutes",
+      "optimistic": 0.75,
+      "base": 1,
+      "conservative": 1,
+      "evidence": [
+        "A14"
+      ]
+    },
+    "human.review_queue_items": {
+      "unit": "products",
+      "optimistic": 5000,
+      "base": 10000,
+      "conservative": 10000,
+      "evidence": [
+        "A14"
+      ]
+    },
+    "human.hourly_cost_krw": {
+      "unit": "KRW/hour",
+      "optimistic": 20000,
+      "base": 20000,
+      "conservative": 20000,
+      "evidence": [
+        "V14",
+        "A14"
+      ]
+    }
+  },
+  "budget": {
+    "cc1_cap_krw": 70000000,
+    "cc2_reserved_krw": 30000000,
+    "guideline_krw": {
+      "inference": 32000000,
+      "training": 21000000,
+      "human": 17000000
+    }
+  },
+  "gates": {
+    "G1": {
+      "metric": "human_agreement",
+      "statistic": "point",
+      "operator": ">=",
+      "threshold": 0.85,
+      "dataset": "D_cal",
+      "on_fail": "라벨 지침과 카테고리 정의를 고친 뒤 새로 500건을 이중 라벨해 다시 잽니다."
+    },
+    "G2": {
+      "metric": "recall_at_24",
+      "statistic": "lcb95",
+      "operator": ">=",
+      "threshold": 0.92,
+      "dataset": "D_test",
+      "on_fail": "후보를 48개로 늘려 Recall@48로 다시 판정하고, 그래도 못 넘으면 놓친 leaf의 라벨을 보강해 T1을 다시 학습합니다."
+    },
+    "G3": {
+      "metric": "t2_accept_precision",
+      "statistic": "lcb95",
+      "operator": ">=",
+      "threshold": 0.92,
+      "dataset": "D_test",
+      "on_fail": "이미 연 D_test를 D_cal에 합쳐 q와 문턱을 다시 맞추고, 그래도 못 넘으면 예비 모델 조합(D14)으로 바꿉니다."
+    },
+    "G4": {
+      "metric": "t2_accept_ece",
+      "statistic": "point",
+      "operator": "<=",
+      "threshold": 0.03,
+      "dataset": "D_test",
+      "on_fail": "q를 Head/Torso/Tail/Few 버킷별로 다시 맞춥니다."
+    },
+    "G5": {
+      "metric": "final_leaf_accuracy",
+      "statistic": "lcb95",
+      "operator": ">=",
+      "threshold": 0.8,
+      "dataset": "D_test",
+      "on_fail": "전수 처리를 시작하지 않고 M07 분해에서 손실이 가장 큰 단계부터 고칩니다."
+    },
+    "G6": {
+      "metric": "inference_usd_per_million_products",
+      "statistic": "point",
+      "operator": "<=",
+      "threshold": 3985,
+      "dataset": "pilot_50k",
+      "on_fail": "T4 진입 상한을 낮추고 넘친 상품을 T5로 보냅니다."
+    },
+    "G7": {
+      "metric": "hours_per_million_products",
+      "statistic": "point",
+      "operator": "<=",
+      "threshold": 21,
+      "dataset": "pilot_50k",
+      "on_fail": "CKD-36이 GPU 수를 늘리거나 T1과 T2를 겹쳐 돌립니다."
+    }
+  },
+  "sensitivity": [
+    {
+      "id": "S01",
+      "scenario": "base",
+      "label": "상세 타일 12장",
+      "overrides": {
+        "/parameters/t3.tiles_per_product/base": 12
+      },
+      "expected_total_krw": 48068786.2176,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S02",
+      "scenario": "base",
+      "label": "상세 타일 18장",
+      "overrides": {
+        "/parameters/t3.tiles_per_product/base": 18
+      },
+      "expected_total_krw": 50986036.7407,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S03",
+      "scenario": "base",
+      "label": "T4 진입 비율 0.20",
+      "overrides": {
+        "/parameters/route.t3_accept/base": 0.06,
+        "/parameters/route.t4_accept/base": 0.15
+      },
+      "expected_total_krw": 53905105.3766,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S04",
+      "scenario": "base",
+      "label": "T4 단가 2배",
+      "overrides": {
+        "/parameters/price.arbiter_input_per_mtok/base": 2.0,
+        "/parameters/price.arbiter_output_per_mtok/base": 10.0
+      },
+      "expected_total_krw": 62025707.6946,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S05",
+      "scenario": "base",
+      "label": "후보 48개",
+      "overrides": {
+        "/tiers/T2/max_input_tokens": 6840
+      },
+      "expected_total_krw": 46966842.8946,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S06",
+      "scenario": "base",
+      "label": "판정 모델 단가 2배",
+      "overrides": {
+        "/parameters/price.decision_input_per_mtok/base": 0.2
+      },
+      "expected_total_krw": 50541429.2946,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S07",
+      "scenario": "base",
+      "label": "GPU 처리량 절반",
+      "overrides": {
+        "/parameters/t1.tokens_per_second_per_gpu/base": 10000,
+        "/parameters/t4.ocr_tiles_per_second_per_gpu/base": 2.17,
+        "/parameters/train.tokens_per_second_per_gpu/base": 7500
+      },
+      "expected_total_krw": 52058515.7892,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S08",
+      "scenario": "base",
+      "label": "환율 1,700원",
+      "overrides": {
+        "/parameters/fx.usd_krw/base": 1700
+      },
+      "expected_total_krw": 50350076.3316,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S09",
+      "scenario": "base",
+      "label": "재처리 계수 2.0",
+      "overrides": {
+        "/parameters/run.reprocess_factor/base": 2.0
+      },
+      "expected_total_krw": 59161263.5243,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S10",
+      "scenario": "conservative",
+      "label": "상세 타일 16장",
+      "overrides": {
+        "/parameters/t3.tiles_per_product/conservative": 16
+      },
+      "expected_total_krw": 73440647.6193,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S11",
+      "scenario": "conservative",
+      "label": "T4 진입 비율 0.20",
+      "overrides": {
+        "/parameters/route.t3_accept/conservative": 0.18,
+        "/parameters/route.t4_accept/conservative": 0.13
+      },
+      "expected_total_krw": 78169471.9373,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S12",
+      "scenario": "conservative",
+      "label": "T4 단가 2배",
+      "overrides": {
+        "/parameters/price.arbiter_input_per_mtok/conservative": 2.0,
+        "/parameters/price.arbiter_output_per_mtok/conservative": 10.0
+      },
+      "expected_total_krw": 93021801.2416,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S13",
+      "scenario": "conservative",
+      "label": "후보 48개",
+      "overrides": {
+        "/tiers/T2/max_input_tokens": 6840
+      },
+      "expected_total_krw": 69851636.0416,
+      "within_cc1_cap": true,
+      "within_total_budget": true
+    },
+    {
+      "id": "S14",
+      "scenario": "conservative",
+      "label": "판정 모델 단가 2배",
+      "overrides": {
+        "/parameters/price.decision_input_per_mtok/conservative": 0.2
+      },
+      "expected_total_krw": 76293562.4416,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S15",
+      "scenario": "conservative",
+      "label": "GPU 처리량 절반",
+      "overrides": {
+        "/parameters/t1.tokens_per_second_per_gpu/conservative": 5000,
+        "/parameters/t4.ocr_tiles_per_second_per_gpu/conservative": 1.61,
+        "/parameters/train.tokens_per_second_per_gpu/conservative": 5000
+      },
+      "expected_total_krw": 81583225.2833,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S16",
+      "scenario": "conservative",
+      "label": "환율 1,700원",
+      "overrides": {
+        "/parameters/fx.usd_krw/conservative": 1700
+      },
+      "expected_total_krw": 71644059.1736,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    },
+    {
+      "id": "S17",
+      "scenario": "conservative",
+      "label": "재처리 계수 2.0",
+      "overrides": {
+        "/parameters/run.reprocess_factor/conservative": 2.0
+      },
+      "expected_total_krw": 87781047.9201,
+      "within_cc1_cap": false,
+      "within_total_budget": true
+    }
+  ],
+  "evidence": {
+    "V01": {
+      "kind": "verified",
+      "claim": "1달러는 2026-12-30에 1,333.40원입니다. 2026-07-01부터 12-30까지 130개 관측치는 최저 1,312.32원, 최고 1,558.09원, 평균 1,377.98원입니다.",
+      "sources": [
+        "https://api.frankfurter.dev/v1/2026-07-01..2026-12-31?base=USD&symbols=KRW"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V02": {
+      "kind": "verified",
+      "claim": "`gemini-decision-2`는 입력 100만 토큰당 0.10달러이고 출력 토큰이 없습니다. 보기는 2개에서 255개까지, 입력은 262,144토큰까지 받고 Batch API는 없습니다. 보기는 키와 설명의 묶음이고, 키는 128자와 512바이트까지이며 UTF-8 바이트 순으로 정렬됩니다.",
+      "sources": [
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/models/gemini-decision-2",
+        "https://aistudio.google.com/docs/decisions-api"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V03": {
+      "kind": "verified",
+      "claim": "Gemini Decision 2의 한도는 Tier 2가 분당 1,200만 토큰, Tier 3이 분당 90,000건과 6,000만 토큰입니다. 선불 1,000달러를 채우면 대기 없이 Tier 3이 됩니다.",
+      "sources": [
+        "https://aistudio.google.com/docs/rate-limits"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V04": {
+      "kind": "verified",
+      "claim": "OpenAI Batch 단가(100만 토큰당 입력/출력)는 `gpt-6.2-sol` 1/5달러, `gpt-6-luna` 0.05/0.25달러입니다. 입력이 272K 토큰을 넘으면 Luna는 0.10/0.375달러, 캐시된 입력은 0.01달러입니다. 파일당 50,000건과 200MB, Luna 배치 대기열은 Grow 등급에서 150억 토큰입니다.",
+      "sources": [
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/guides/batch",
+        "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V05": {
+      "kind": "verified",
+      "claim": "Anthropic Batch 단가(100만 토큰당 입력/출력)는 Haiku 5.5가 0.05/0.25달러(입력 100,000토큰까지), Sonnet 5.6이 1/5달러, Opus 5.6이 2/10달러입니다. 배치당 100,000건과 256MB까지이고, Scale 등급의 배치 처리 대기열은 500,000건입니다.",
+      "sources": [
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "https://platform.claude.com/docs/en/api/rate-limits"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V06": {
+      "kind": "verified",
+      "claim": "OpenAI Decisions API(`gpt-6-luna`)는 정식 출시되었고, 이미지 입력을 받으며, 입력 100만 토큰당 0.10달러에 출력 과금이 없습니다. 보기 값은 서로 달라야 합니다.",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/decisions",
+        "https://developers.openai.com/api/reference/resources/decisions/methods/create"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V07": {
+      "kind": "verified",
+      "claim": "AWS 서울 온디맨드 단가는 A10G `g5.xlarge` 시간당 1.237달러, L40S `g6e.xlarge` 2.288달러, A100 `p4d.24xlarge` 30.41028달러(GPU당 3.8013), H100 `p5.48xlarge` 75.9552달러(GPU당 9.4944), H200 `p5en.48xlarge` 87.34848달러입니다.",
+      "sources": [
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V08": {
+      "kind": "verified",
+      "claim": "GPU 전문 클라우드 온디맨드 단가는 RunPod L40S 1.09달러, A100 PCIe 2.09달러, H100 SXM 4.39달러, Lambda H100 SXM 4.89달러(1장 기준)입니다. AWS 서울 스팟은 A10G `g5.xlarge` 0.5006달러, A100 `p4d.24xlarge` 8.6959달러입니다.",
+      "sources": [
+        "https://www.runpod.io/pricing",
+        "https://lambda.com/pricing",
+        "https://spot-price.s3.amazonaws.com/spot.js"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V09": {
+      "kind": "verified",
+      "claim": "PaddleOCR-VL-1.8(Apache-2.0)은 A100 한 장에서 동시 요청 16/100/160개일 때 초당 3.22/3.87/4.34페이지를 처리합니다. 17개 언어 MDPBench 점수는 91.02이고, 한국어만 잰 공식 수치는 없습니다.",
+      "sources": [
+        "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V10": {
+      "kind": "verified",
+      "claim": "L40S 한 장은 bge-m3(5.68억 파라미터)로 512토큰 글을 초당 약 277개 임베딩합니다. 초당 약 14.2만 토큰입니다.",
+      "sources": [
+        "https://www.runpod.io/blog/gpu-embedding-workloads-benchmark"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V11": {
+      "kind": "verified",
+      "claim": "`Qwen/Qwen3-VL-Embedding-2B`는 Apache-2.0이고 파라미터가 2,127,532,032개이며, 글과 이미지를 함께 받고 30개 이상 언어와 출력 차원 조절을 지원합니다.",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B",
+        "https://arxiv.org/abs/2601.04720"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V12": {
+      "kind": "verified",
+      "claim": "이미지 한 장의 토큰은 Gemini가 low 280, medium 560, high 1,120개입니다. Claude는 28px 칸 수, OpenAI는 32px 칸 수에 모델별 배수(`gpt-6-astra` 1.2)를 곱한 값으로 셉니다. 860×1200px 타일은 Claude 1,333개, 배수가 1.2인 OpenAI 모델 1,232개입니다.",
+      "sources": [
+        "https://aistudio.google.com/docs/media-resolution",
+        "https://platform.claude.com/docs/en/build-with-claude/vision",
+        "https://developers.openai.com/api/docs/guides/images-vision"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V13": {
+      "kind": "verified",
+      "claim": "상용 OCR은 Google Vision이 월 500만 장까지 1,000장당 1.50달러, 그 뒤 0.60달러이고, Upstage Document OCR이 장당 0.0015달러입니다. Google Vision의 글자 인식 기본 한도는 분당 1,800건입니다.",
+      "sources": [
+        "https://cloud.google.com/vision/pricing",
+        "https://docs.cloud.google.com/vision/quotas",
+        "https://console.upstage.ai/docs/models/document-ocr"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V14": {
+      "kind": "verified",
+      "claim": "2027년 최저임금은 시간당 10,700원입니다(고용노동부고시 제2026-60호).",
+      "sources": [
+        "https://www.seoullabor.or.kr/portal/bbs/selectBbs.do?bbs_code=A1006&bbs_seq=2381"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V15": {
+      "kind": "verified",
+      "claim": "Flipkart 상품명 분류(라벨 351개, Qwen3-32B)에서 후보 재현율은 K=10이 86.0%, K=20이 92.4%, 혼동쌍을 더한 평균 18개가 98.1%입니다. Macro-F1은 전체 라벨 프롬프트 65.5, 후보 방식 76.7입니다. 파인튜닝 인코더 두 개는 깨끗한 라벨에서 80.0/81.7, 노이즈 20%에서 60.0/61.0입니다. 상품명을 흐트러뜨리면 인코더는 17.0/9.0점, 후보 방식은 5.0점 떨어집니다. 남은 오류의 20.8%는 분류 체계 자체의 모순입니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2609.01564"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V16": {
+      "kind": "verified",
+      "claim": "Amazon Dual-Expert는 카테고리 2,214개 데이터에서 인코더 단독 Macro-F1 0.782, 도메인 전문가 0.825, LLM 판정을 더한 구조 0.925를 보고했습니다. 확신도 문턱으로 LLM 호출을 80% 줄였습니다.",
+      "sources": [
+        "https://www.amazon.science/publications/e-commerce-product-categorization-with-llm-based-dual-expert-classification-paradigm"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V17": {
+      "kind": "verified",
+      "claim": "Roblox의 85개 판정 과제에서 파인튜닝한 Qwen3-VL-2B는 92.0점으로 9B LoRA(92.1점)와 비슷했고 판정 한 건에 0.28ms가 걸렸습니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.08250"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V18": {
+      "kind": "verified",
+      "claim": "Shopify는 VLM으로 10,000개가 넘는 카테고리에 하루 3,000만 건 이상을 예측하고, 판매자가 예측 카테고리의 85%를 받아들입니다.",
+      "sources": [
+        "https://shopify.engineering/evolution-product-classification"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V19": {
+      "kind": "verified",
+      "claim": "MLPerf의 Shopify 과제에서 Qwen3-VL-235B-A22B의 계층 F1은 0.7903(10회 평균)입니다. 처리량은 H200 8장이 초당 18.02건, B200 8장이 79.04건입니다.",
+      "sources": [
+        "https://mlcommons.org/2026/02/vlm-inference-shopify/",
+        "https://www.redhat.com/en/blog/red-hat-ai-tops-mlperf-inference-v60-vllm-qwen3-vl-whisper-and-gpt-oss-120b"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V20": {
+      "kind": "verified",
+      "claim": "카카오 아레나 쇼핑몰 분류(학습 813만 건)의 소분류는 3,190개이고, 1위 모델 정확도는 대/중/소/세분류 0.923/0.876/0.866/0.889입니다. 소분류의 상품 수 왜도는 19.2입니다.",
+      "sources": [
+        "https://annajeong.github.io/datascience/kakao_arena_1/",
+        "https://github.com/lime-robot/product-categories-classification"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V21": {
+      "kind": "verified",
+      "claim": "판정 모델 Jev의 확률은 22개 데이터 평균 ECE 0.061(합산 0.028)이고 20개에서 과신했습니다. 확신이 낮은 절반을 빼면 Banking77 정확도가 79.7%에서 96.3%로 오릅니다. 보류 표본으로 다시 보정하면 보정 오차가 3.3배 줄었습니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2609.37647",
+        "https://arxiv.org/pdf/2609.32160"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V22": {
+      "kind": "verified",
+      "claim": "LLM 두 개가 함께 틀릴 때 같은 오답을 고르는 비율은 평균 약 60%이고, 제공사와 구조가 같으면 오류가 더 닮습니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2506.07962"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V23": {
+      "kind": "verified",
+      "claim": "Rakuten 프랑스 상품 분류의 Macro-F1은 이미지만 69.21, 글만 89.93, 특징 결합 89.87, 판정 결합 90.94입니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2008.06179"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V24": {
+      "kind": "verified",
+      "claim": "코오롱몰은 전체 상품을 분석해 대다수 상품이 사이즈 등 주요 속성을 이미지로만 제공한다고 밝혔습니다. 긴 상세 이미지를 그대로 넣으면 환각이 잦았고, 높이를 기준으로 자르자 오인식이 크게 줄었습니다.",
+      "sources": [
+        "https://aws.amazon.com/ko/blogs/tech/convert-visible-data-into-usable-data-with-kolon-mall/"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V25": {
+      "kind": "verified",
+      "claim": "상세 이미지 권장 폭은 스마트스토어 860px, 쿠팡 780px이고, 쿠팡은 장당 세로 5,000px까지입니다. 스마트스토어는 세로 4,000px을 넘으면 3,000px까지만 먼저 보여 줍니다.",
+      "sources": [
+        "https://www.hookable.ai/blog/detail-page-size-coupang-smartstore-toss",
+        "https://docs.gency.ai/blog/coupang-smartstore-detail-page-size/"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V26": {
+      "kind": "verified",
+      "claim": "상품정보제공고시(공정거래위원회고시 제2022-15호)는 품목군 40개마다 적어야 할 항목을 정합니다. 상세 텍스트의 고시 항목은 품목군을 알려 주는 무료 단서입니다.",
+      "sources": [
+        "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000213455"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V27": {
+      "kind": "verified",
+      "claim": "Shopify 택소노미 한국어판은 노드 14,606개, 최상위 26개, leaf 11,942개입니다. 분기 수는 평균 5.47, 중앙값 4, 최대 81이고 leaf 깊이는 평균 4.816(1~8)입니다. 같은 이름을 쓰는 leaf가 435개(3.6%)이고 그 가운데 22개는 전체 경로까지 같습니다. 액세서리/부품 leaf는 21.0%입니다. 경로 한 개는 o200k 토크나이저로 평균 31.6토큰, 최대 72토큰이고, 가장 긴 경로는 94자입니다.",
+      "sources": [
+        "https://raw.githubusercontent.com/Shopify/product-taxonomy/main/dist/ko/categories.txt"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V28": {
+      "kind": "verified",
+      "claim": "Shopify 공개 상품 48,289건(카테고리 10,476개)을 학습 38,631건(카테고리당 평균 3.7건)과 시험 9,658건으로 나눠 직접 쟀습니다. 학습하지 않은 multilingual-e5-small의 Recall@24는 상품명만 54.0%, 설명을 더해 63.8%이고, 211초 학습하면 74.7%, 같은 라벨로 1,220초 학습하면 75.9%입니다. 설명을 더하면 Recall@24가 세 단어보다 짧은 상품명에서는 29.0%에서 45.8%로, 다른 경로에 이름이 같은 leaf가 있는 상품에서는 60.8%에서 68.0%로, 액세서리나 부품 leaf에서는 43.6%에서 53.9%로 오르고, 본품과 액세서리가 뒤바뀐 오답은 전체 상품의 15.9%에서 13.5%로 줍니다. 같은 라벨로 학습한 고정 head는 42.5%입니다. 상품명만 쓴 단계별 탐색의 Top-1은 5.4%, 같은 조건의 평면 검색은 18.3%입니다. 학습 전 오답 6,906건의 41.8%는 대분류가 다르고 15.4%는 사촌, 12.1%는 형제 leaf이며, 18.9%는 본품과 액세서리가 뒤바뀐 경우입니다. 학습 뒤에는 대분류가 다른 오답이 31.8%로 줄고 사촌은 15.9%, 형제는 15.6%로 늡니다. 혼동쌍을 후보에 더한 방식은 평균 33.7개에 60.2%로 상위 34개의 66.8%보다 낮았습니다.",
+      "sources": [
+        "https://huggingface.co/datasets/Shopify/product-catalogue",
+        "https://huggingface.co/intfloat/multilingual-e5-small"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V29": {
+      "kind": "verified",
+      "claim": "같은 데이터의 시험 상품 300건에서 학습하지 않은 `Qwen/Qwen3-VL-Embedding-2B`의 Recall@24를 직접 쟀습니다. 상품명 69.3%, 상품명+설명 78.0%, 이미지 72.7%, 상품명+이미지 82.7%, 셋 모두 84.7%입니다. 상품명에 이미지를 더한 차이는 유의하고(p<0.0001), 상품명+이미지에 설명을 더한 차이는 유의하지 않습니다(p=0.24, McNemar 검정). `ATH-MaaS/Ovis-VL-Embedding-2B`는 셋 모두를 쓸 때 Recall@24가 86.3%로 비슷하고(p=0.47) Top-1은 42.0%로 Qwen3-VL의 31.3%보다 높습니다(p=0.0001). 291건과 어려운 후보 1,894개에서 카테고리 경로를 공식 한국어 번역으로 바꾸면 Recall@24가 Qwen3-VL은 91.8%에서 88.3%로, Ovis는 94.8%에서 91.4%로 떨어집니다.",
+      "sources": [
+        "https://huggingface.co/datasets/Shopify/product-catalogue",
+        "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B",
+        "https://huggingface.co/ATH-MaaS/Ovis-VL-Embedding-2B",
+        "https://raw.githubusercontent.com/Shopify/product-taxonomy/main/dist/ko/categories.txt"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V30": {
+      "kind": "verified",
+      "claim": "LCA-F1, logit 보정, 계층 교차 엔트로피, confident learning, temperature scaling과 ECE, 지도 대조 학습의 정의는 원 논문을 따릅니다.",
+      "sources": [
+        "https://arxiv.org/pdf/1306.6802",
+        "https://arxiv.org/pdf/2007.07314",
+        "https://arxiv.org/pdf/1912.09393",
+        "https://arxiv.org/pdf/1911.00068",
+        "https://arxiv.org/pdf/1706.04599",
+        "https://arxiv.org/pdf/2004.11362"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V31": {
+      "kind": "verified",
+      "claim": "2B급 멀티모달 임베딩의 MMEB-V2 이미지 점수는 Qwen3-VL-Embedding-2B 75.0, OpenEmbed-2B 79.1, WeMM-Embedding-2B 79.7, Ovis-VL-Embedding-2B 80.6이고, 더 작은 EmbeddingGemma 2는 57.3입니다. OpenEmbed 가중치는 CC BY-NC 4.0이라 상업용으로 쓸 수 없고, 나머지는 Apache-2.0입니다. Ovis는 `Qwen/Qwen3.5-2B`에서 출발했고 파라미터가 2,213,241,664개이며 2026-09-21에 공개됐습니다. 최근 한 달 내려받기는 Ovis가 382회, Qwen3-VL-Embedding-2B가 671,129회입니다.",
+      "sources": [
+        "https://arxiv.org/pdf/2612.02432",
+        "https://huggingface.co/ATH-MaaS/Ovis-VL-Embedding-2B",
+        "https://huggingface.co/tencent/WeMM-Embedding-2B",
+        "https://huggingface.co/google/embeddinggemma-2"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "V32": {
+      "kind": "verified",
+      "claim": "공개 판정 모델 Clef-Flash(Apache-2.0)는 `Qwen/Qwen3.5-9B`를 파인튜닝한 모델이고 Workers AI에서 입력 100만 토큰당 0.038달러입니다. `Qwen/Qwen3-VL-Reranker-2B`(Apache-2.0)는 `Qwen/Qwen3-VL-2B-Instruct`를 파인튜닝했고 상품과 후보를 한 쌍씩 읽어 점수를 냅니다.",
+      "sources": [
+        "https://huggingface.co/Cloudflare/clef-flash",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B"
+      ],
+      "checked_on": "2026-12-31"
+    },
+    "A01": {
+      "kind": "assumption",
+      "claim": "계획 환율은 1,400/1,450/1,560원이고 부가세를 뺀 금액입니다.",
+      "basis": "기본값은 최근 환율보다 8.7% 높고, 보수값은 2026년 하반기 최고치보다 높습니다(V01)."
+    },
+    "A02": {
+      "kind": "assumption",
+      "claim": "재처리 계수는 1.05/1.15/1.20입니다.",
+      "basis": "파일럿 1%와 카나리 10%를 다시 처리하고 재시도를 더한 값입니다. 전수를 다시 돌리는 경우는 S09, S17로 봅니다."
+    },
+    "A03": {
+      "kind": "assumption",
+      "claim": "입력은 토큰 상한의 60/80/100%를 씁니다.",
+      "basis": "보수 시나리오는 모든 상품이 상한을 다 쓴다고 봅니다."
+    },
+    "A04": {
+      "kind": "assumption",
+      "claim": "T2 승인 비율은 0.86/0.74/0.62, 정밀도는 0.95/0.94/0.93입니다.",
+      "basis": "두 판독의 단독 정확도를 0.88/0.82/0.74, 정오답 상관을 0.3, 함께 틀릴 때 같은 답을 고를 확률을 0.6(V22)으로 두면 합의 비율이 0.834/0.763/0.681, 합의 정밀도가 0.967/0.940/0.890입니다. 여기에 확신도 문턱을 더한 계획값입니다."
+    },
+    "A05": {
+      "kind": "assumption",
+      "claim": "T3, T4, T5의 승인 비율과 정밀도, 최선 추정 정확도 0.45/0.40/0.35는 계획값입니다.",
+      "basis": "실측이 없어 파일럿에서 바꿉니다. 단독 정밀도는 티어를 내려갈수록 어려운 상품만 남는다고 보고 낮췄습니다. T2가 승인한 오답은 T1과 T2가 함께 틀린 것이라 타일을 더 보여 줘도 10%만 고쳐진다고 보고, T4를 전 상품에 써도 정확도는 1.5%p만 오른다고 봅니다."
+    },
+    "A06": {
+      "kind": "assumption",
+      "claim": "T1 단독 Top-1 정확도는 0.88/0.82/0.74입니다.",
+      "basis": "카카오 소분류 0.866(V20), Shopify 수용률 85%(V18), MLPerf 계층 F1 0.79(V19) 사이로 잡고, leaf가 더 많은 점을 반영했습니다."
+    },
+    "A07": {
+      "kind": "assumption",
+      "claim": "Recall@24는 0.985/0.97/0.93입니다.",
+      "basis": "라벨 351개에서 98.1%(V15)입니다. 10,476개에서는 학습하지 않은 2B 모델 두 개가 84.7%와 86.3%(V29)이고, 소형 모델은 카테고리당 3.7건으로 211초 학습해 10.9%p 올랐습니다(V28). 0.97은 아직 재지 못한 값이라 가장 큰 위험이며 G2로 막습니다."
+    },
+    "A08": {
+      "kind": "assumption",
+      "claim": "T1은 L40S 한 장에서 초당 35,000/20,000/10,000토큰을 처리하고, 전 상품을 2회 처리합니다.",
+      "basis": "V10을 T1 기본 모델의 파라미터 수(V31)로 환산하면 초당 약 3.6만 토큰이고, 이미지 전처리를 고려해 기본값은 절반으로 잡았습니다. 2회는 학습 전 임베딩(라벨 풀 선발)과 최종 추론입니다."
+    },
+    "A09": {
+      "kind": "assumption",
+      "claim": "학습은 2/3/3회, 회당 최대 200만 건, 3/4/4 epoch이고 H100 한 장에서 초당 20,000/15,000/10,000토큰을 처리합니다.",
+      "basis": "2B 모델은 2 epoch 학습으로 충분했다는 보고(V17)의 두 배를 상한으로 잡았습니다. 기본과 보수는 절반 표본으로 학습하는 fold 모델 2개와 최종 모델을 모두 1회분으로 세고, 낙관은 fold 모델 2개를 합쳐 1회분으로 셉니다."
+    },
+    "A10": {
+      "kind": "assumption",
+      "claim": "상세페이지는 상품당 평균 타일 12장(부하 시험 24장)이고, T3가 읽는 타일은 4/6/8장입니다.",
+      "basis": "폭 860px 이미지를 높이 1,200px로 자르면 세로 14,000px 안팎의 상세페이지가 12장입니다(V25). 실제 분포는 받은 뒤 다시 잽니다."
+    },
+    "A11": {
+      "kind": "assumption",
+      "claim": "OCR은 A100 한 장에서 초당 8.68/4.34/3.22장을 처리합니다.",
+      "basis": "기본과 보수는 공식 실측(V09)이고, 낙관은 타일이 문서 한 쪽보다 글자가 적어 두 배 빠르다고 본 값입니다."
+    },
+    "A12": {
+      "kind": "assumption",
+      "claim": "T4 출력은 추론 토큰을 합쳐 호출당 600/1,000/1,200개입니다.",
+      "basis": "상한 1,200개를 요청 설정으로 강제합니다."
+    },
+    "A13": {
+      "kind": "assumption",
+      "claim": "교사 라벨은 150만 건에 모델 2개, 중재 15/20/25%, 카테고리 정의 생성은 10,000/20,000/20,000회입니다.",
+      "basis": "leaf 10,000개에 평균 150건을 줄 수 있는 규모입니다. 교사 출력은 100/100/150토큰입니다."
+    },
+    "A14": {
+      "kind": "assumption",
+      "claim": "사람 라벨은 건당 0.75/1/1분, 시간당 20,000원이고 정답 한 건에 1.6/1.75/1.9개 라벨이 듭니다.",
+      "basis": "시급은 최저임금(V14)의 1.87배입니다. 무작위 1만 건은 이중 라벨에 불일치 10/15/30%를 조정하고, leaf 균등 1만 건은 10/35/50%에 2차 라벨을 붙입니다."
+    },
+    "A15": {
+      "kind": "assumption",
+      "claim": "티어별 토큰 상한은 상품명과 상세 텍스트 1,000토큰, 이미지 1장 1,120토큰 또는 1,350토큰, 후보 1개 90토큰 구성입니다.",
+      "basis": "이미지 토큰은 V12, 후보 1개는 보기 키인 전체 경로 32토큰(V27)과 구분 정의 58토큰을 더한 값입니다. 교사에게는 키만 주므로 후보 1개를 36토큰으로 봅니다. `gpt-6.2-sol`과 `gpt-6-luna`의 이미지 배수는 문서에 없어 같은 계열의 1.2로 봅니다."
+    },
+    "A16": {
+      "kind": "assumption",
+      "claim": "예산은 CC1 7,000만 원, CC2 3,000만 원으로 나눕니다.",
+      "basis": "CC1 보수 시나리오 6,706만 원이 상한 안에 들고, 전처리/저장/운영/예비비로 30%를 남깁니다."
+    },
+    "A17": {
+      "kind": "assumption",
+      "claim": "판정 모델이 한국어 세로 타일의 글자를 읽어 내는 정확도는 확인하지 못했습니다.",
+      "basis": "공식 문서에 한국어 수치가 없습니다. 파일럿에서 T3 정밀도 하한이 0.72에 못 미치면 OCR 글을 T3에 넣습니다(R03)."
+    },
+    "A18": {
+      "kind": "assumption",
+      "claim": "상품 수는 순위에 반비례하는 Zipf 분포로 봅니다.",
+      "basis": "500만 건을 1/순위로 나누면 상위 510개 leaf(5.1%)가 상품의 69.6%, 가운데 4,598개가 23.5%, 나머지 4,892개(48.9%)가 6.9%를 가집니다."
+    }
+  },
+  "output_record": {
+    "product_id": {
+      "type": "string",
+      "nullable": false,
+      "rule": "입력 상품 ID입니다."
+    },
+    "predicted_leaf_id": {
+      "type": "string",
+      "nullable": true,
+      "rule": "status가 unclassifiable일 때만 null입니다."
+    },
+    "confidence": {
+      "type": "number",
+      "nullable": true,
+      "rule": "predicted_leaf_id가 맞을 보정 확률(0 이상 1 이하)이고, leaf가 null이면 null입니다."
+    },
+    "status": {
+      "type": "string",
+      "nullable": false,
+      "rule": "승인된 상품은 auto_accepted, 검수 대기열은 review_queued, 나머지 T5는 best_guess, 쓸 수 있는 입력이 없으면 unclassifiable입니다.",
+      "enum": [
+        "auto_accepted",
+        "review_queued",
+        "best_guess",
+        "unclassifiable"
+      ]
+    },
+    "decided_by_tier": {
+      "type": "string",
+      "nullable": false,
+      "rule": "auto_accepted이면 승인한 티어, 아니면 T5입니다.",
+      "enum": [
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    "accepted_ancestor_id": {
+      "type": "string",
+      "nullable": true,
+      "rule": "보정된 T1 노드 확률이 0.95 이상인 가장 깊은 노드이고, 없으면 null입니다."
+    },
+    "top_candidates": {
+      "type": "array",
+      "nullable": false,
+      "rule": "T1 점수 상위 5개의 {leaf_id, score}입니다. 쓸 수 있는 입력이 없으면 빈 배열입니다."
+    },
+    "reason_codes": {
+      "type": "array",
+      "nullable": false,
+      "rule": "해당하는 엣지 케이스 코드이고, 없으면 빈 배열입니다.",
+      "enum": [
+        "title_unusable",
+        "title_spam",
+        "image_unusable",
+        "detail_image_only",
+        "detail_without_text",
+        "accessory_conflict",
+        "bundle",
+        "duplicate_copied",
+        "new_brand",
+        "new_leaf",
+        "image_title_conflict",
+        "no_usable_input",
+        "instruction_in_input",
+        "out_of_candidates",
+        "model_unavailable"
+      ]
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "nullable": false,
+      "rule": "판정에 쓴 택소노미 버전입니다."
+    },
+    "model_versions": {
+      "type": "object",
+      "nullable": false,
+      "rule": "티어별 모델 ID와 버전입니다."
+    }
+  },
+  "derived": {
+    "units": {
+      "route.t3_entry": "ratio",
+      "route.t4_entry": "ratio",
+      "t1.gpu_hours": "GPU-hour",
+      "t1.cost_usd": "USD",
+      "t2.input_tokens": "tokens",
+      "t2.cost_usd": "USD",
+      "t3.input_tokens": "tokens",
+      "t3.cost_usd": "USD",
+      "t4.calls": "calls",
+      "t4.ocr_tiles": "tiles",
+      "t4.ocr_gpu_hours": "GPU-hour",
+      "t4.ocr_cost_usd": "USD",
+      "t4.api_cost_usd": "USD",
+      "train.gpu_hours": "GPU-hour",
+      "train.cost_usd": "USD",
+      "teacher.cost_usd": "USD",
+      "definition.cost_usd": "USD",
+      "unit.t1_usd_per_1000": "USD/1000 products",
+      "unit.t2_usd_per_1000": "USD/1000 products",
+      "unit.t3_usd_per_1000": "USD/1000 products",
+      "unit.t4_usd_per_1000": "USD/1000 products",
+      "cost.inference_krw": "KRW",
+      "cost.training_krw": "KRW",
+      "cost.human_krw": "KRW",
+      "cost.cc1_total_krw": "KRW",
+      "cost.inference_usd_per_million_products": "USD",
+      "time.t1_pass_hours": "hour",
+      "time.decision_api_hours": "hour",
+      "time.ocr_hours": "hour",
+      "time.full_run_hours": "hour",
+      "time.hours_per_million_products": "hour",
+      "time.training_hours": "hour",
+      "quality.final_leaf_accuracy": "ratio",
+      "quality.auto_accept_precision": "ratio",
+      "quality.decision_accuracy": "ratio",
+      "quality.retrieval_gap": "ratio",
+      "quality.decision_gap": "ratio"
+    },
+    "optimistic": {
+      "route.t3_entry": 0.14,
+      "route.t4_entry": 0.06,
+      "t1.gpu_hours": 51.2,
+      "t1.cost_usd": 59.904,
+      "t2.input_tokens": 14742000000,
+      "t2.cost_usd": 1474.2,
+      "t3.input_tokens": 5356680000,
+      "t3.cost_usd": 535.668,
+      "t4.calls": 315000,
+      "t4.ocr_tiles": 1260000,
+      "t4.ocr_gpu_hours": 40.3226,
+      "t4.ocr_cost_usd": 84.2742,
+      "t4.api_cost_usd": 2519.37,
+      "train.gpu_hours": 102.4,
+      "train.cost_usd": 500.736,
+      "teacher.cost_usd": 2325.45,
+      "definition.cost_usd": 45,
+      "unit.t1_usd_per_1000": 0.0057,
+      "unit.t2_usd_per_1000": 0.2808,
+      "unit.t3_usd_per_1000": 0.7288,
+      "unit.t4_usd_per_1000": 8.2655,
+      "cost.inference_krw": 6542782.671,
+      "cost.training_krw": 4019660.4,
+      "cost.human_krw": 9250000,
+      "cost.cc1_total_krw": 19812443.071,
+      "cost.inference_usd_per_million_products": 934.6832,
+      "time.t1_pass_hours": 3.2,
+      "time.decision_api_hours": 7.9757,
+      "time.ocr_hours": 2.5202,
+      "time.full_run_hours": 37.6958,
+      "time.hours_per_million_products": 7.5392,
+      "time.training_hours": 12.8,
+      "quality.final_leaf_accuracy": 0.9268,
+      "quality.auto_accept_precision": 0.9365,
+      "quality.decision_accuracy": 0.9409,
+      "quality.retrieval_gap": 0.015,
+      "quality.decision_gap": 0.0582
+    },
+    "base": {
+      "route.t3_entry": 0.26,
+      "route.t4_entry": 0.12,
+      "t1.gpu_hours": 130.8444,
+      "t1.cost_usd": 299.3721,
+      "t2.input_tokens": 21528000000,
+      "t2.cost_usd": 2152.8,
+      "t3.input_tokens": 15643680000,
+      "t3.cost_usd": 1564.368,
+      "t4.calls": 690000,
+      "t4.ocr_tiles": 4140000,
+      "t4.ocr_gpu_hours": 264.977,
+      "t4.ocr_cost_usd": 1007.2569,
+      "t4.api_cost_usd": 8048.16,
+      "train.gpu_hours": 364.0889,
+      "train.cost_usd": 3456.8055,
+      "teacher.cost_usd": 4175.4,
+      "definition.cost_usd": 90,
+      "unit.t1_usd_per_1000": 0.026,
+      "unit.t2_usd_per_1000": 0.3744,
+      "unit.t3_usd_per_1000": 1.0464,
+      "unit.t4_usd_per_1000": 13.1238,
+      "cost.inference_krw": 18954337.6519,
+      "cost.training_krw": 11197198.0427,
+      "cost.human_krw": 15000000,
+      "cost.cc1_total_krw": 45151535.6946,
+      "cost.inference_usd_per_million_products": 2614.3914,
+      "time.t1_pass_hours": 8.1778,
+      "time.decision_api_hours": 14.7507,
+      "time.ocr_hours": 16.5611,
+      "time.full_run_hours": 63.4895,
+      "time.hours_per_million_products": 12.6979,
+      "time.training_hours": 45.5111,
+      "quality.final_leaf_accuracy": 0.8822,
+      "quality.auto_accept_precision": 0.9076,
+      "quality.decision_accuracy": 0.9095,
+      "quality.retrieval_gap": 0.03,
+      "quality.decision_gap": 0.0878
+    },
+    "conservative": {
+      "route.t3_entry": 0.38,
+      "route.t4_entry": 0.13,
+      "t1.gpu_hours": 341.3333,
+      "t1.cost_usd": 780.9707,
+      "t2.input_tokens": 28080000000,
+      "t2.cost_usd": 2808,
+      "t3.input_tokens": 31099200000,
+      "t3.cost_usd": 3109.92,
+      "t4.calls": 780000,
+      "t4.ocr_tiles": 6240000,
+      "t4.ocr_gpu_hours": 538.3023,
+      "t4.ocr_cost_usd": 2046.2484,
+      "t4.api_cost_usd": 11177.4,
+      "train.gpu_hours": 682.6667,
+      "train.cost_usd": 6481.5104,
+      "teacher.cost_usd": 6237.75,
+      "definition.cost_usd": 90,
+      "unit.t1_usd_per_1000": 0.0651,
+      "unit.t2_usd_per_1000": 0.468,
+      "unit.t3_usd_per_1000": 1.364,
+      "unit.t4_usd_per_1000": 16.9534,
+      "cost.inference_krw": 31079161.0176,
+      "cost.training_krw": 19982446.224,
+      "cost.human_krw": 16000000,
+      "cost.cc1_total_krw": 67061607.2416,
+      "cost.inference_usd_per_million_products": 3984.5078,
+      "time.t1_pass_hours": 21.3333,
+      "time.decision_api_hours": 23.4838,
+      "time.ocr_hours": 33.6439,
+      "time.full_run_hours": 102.461,
+      "time.hours_per_million_products": 20.4922,
+      "time.training_hours": 85.3333,
+      "quality.final_leaf_accuracy": 0.8271,
+      "quality.auto_accept_precision": 0.863,
+      "quality.decision_accuracy": 0.8894,
+      "quality.retrieval_gap": 0.07,
+      "quality.decision_gap": 0.1029
+    },
+    "breakeven": {
+      "optimistic": {
+        "tiles_per_product": 350.7333,
+        "t4_entry_ratio": null
+      },
+      "base": {
+        "tiles_per_product": 57.1066,
+        "t4_entry_ratio": null
+      },
+      "conservative": {
+        "tiles_per_product": 11.6851,
+        "t4_entry_ratio": 0.1485
+      }
+    }
+  }
+}
