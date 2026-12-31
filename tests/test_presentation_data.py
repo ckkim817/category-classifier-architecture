@@ -30,6 +30,11 @@ DOCS = {
     "doc2": ROOT / "docs" / "1-1-production-pipeline-cost.md",
     "doc3": ROOT / "docs" / "1-2-evolution-deployment-roadmap.md",
 }
+# 누를 때만 여는 바깥 링크 둘: 표지의 저장소, 스크립트가 꺼졌을 때 안내하는 웹 버전
+LINKS = {
+    "https://github.com/ckkim817/category-classifier-architecture",
+    "https://ckkim817.github.io/category-classifier-architecture/",
+}
 
 OPERATORS = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv, "^": operator.pow}
 GRID = 500
@@ -643,6 +648,8 @@ def wrong_colors(page):
 def outside_reads(page):
     bad = []
     for node in page.nodes:
+        if node.tag == "a" and node.attrs.get("href") in LINKS and node.attrs.get("target") == "_blank" and node.attrs.get("rel") == "noopener noreferrer":
+            continue
         for name in ("src", "href", "srcset", "poster", "data", "action"):
             if name in node.attrs and not re.match("#|data:", node.attrs[name]):
                 bad.append(f'{name}="{node.attrs[name][:60]}"')

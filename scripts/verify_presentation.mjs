@@ -18,6 +18,9 @@ const MAX_BYTES = 1_500_000;
 /** 넘겨 보는 화면 넷과 세로로 읽는 휴대폰 하나 */
 const SIZES = { '1440x780': [1440, 780], '1440x900': [1440, 900], '1280x720': [1280, 720], '1920x1080': [1920, 1080], '390x844': [390, 844] };
 const [DESK, , SMALL, LARGE, PHONE] = Object.keys(SIZES);
+/** 누를 때만 여는 바깥 링크 둘: 표지의 저장소, 스크립트가 꺼졌을 때 안내하는 웹 버전 */
+const REPO = 'https://github.com/ckkim817/category-classifier-architecture';
+const WEB = 'https://ckkim817.github.io/category-classifier-architecture/';
 const run = promisify(execFile);
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
@@ -653,7 +656,7 @@ const CONTENT = () => {
   const lane = (node) => node.closest('[data-only]')?.dataset.only ?? 'both';
   const subpaths = (node) => (node.getAttribute('d')?.match(/M/g) ?? []).length;
   const size = (node, name) => Number(node.getAttribute(name));
-  const kinds = [['.bar nav a[href^="#"]', 'chapter'], ['.agenda a[href^="#"]', 'agenda'], ['.menu', 'menu'], ['.turn .prev, .turn .next', 'turn']];
+  const kinds = [['.bar nav a[href^="#"]', 'chapter'], ['.agenda a[href^="#"]', 'agenda'], ['.menu', 'menu'], ['.turn .prev, .turn .next', 'turn'], ['[data-scene="S01"] .repo', 'repo'], ['noscript .preview a', 'web']];
   return {
     units: [...units.values()].map((unit) => ({ ...unit, text: tidy(unit.text), bare: tidy(unit.bare) })),
     loose,
@@ -995,7 +998,8 @@ const CHECKS = {
     const bytes = Buffer.byteLength(env.html);
     if (bytes > MAX_BYTES) bad.push(`${bytes}바이트로 상한을 넘음`);
     const code = [...env.html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((hit) => hit[1]).join('\n');
-    const markup = env.html.replace(/(<script[^>]*>)[\s\S]*?(<\/script>)/g, '$1$2').replace(/(<style[^>]*>)[\s\S]*?(<\/style>)/g, '$1$2');
+    const markup = env.html.replace(/(<script[^>]*>)[\s\S]*?(<\/script>)/g, '$1$2').replace(/(<style[^>]*>)[\s\S]*?(<\/style>)/g, '$1$2')
+      .replace(/<a\b[^>]*>/g, (tag) => [REPO, WEB].reduce((left, url) => left.replace(` href="${url}" target="_blank" rel="noopener noreferrer"`, ''), tag));
     for (const [, name, value] of markup.matchAll(/\s(src|href|srcset|poster|data|action)="([^"]*)"/g)) if (!/^(#|data:)/.test(value)) bad.push(`${name}="${value}"`);
     const css = env.html.match(/<style[^>]*>[\s\S]*?<\/style>/g)?.join('\n') ?? '';
     for (const [, value] of css.matchAll(/url\(\s*["']?([^"')]{0,60})/g)) if (!/^(data:|#)/.test(value)) bad.push(`url(${value})`);
@@ -1298,7 +1302,8 @@ const CHECKS = {
     each(env.sizes, async (size) => {
       const { unseen, wide } = await env.walk(size, 'bare');
       const last = await env.with(size, 'bare', (page) => page.evaluate(() => [...document.querySelectorAll('[data-stage]')].map((svg) => [Number(svg.dataset.now), svg.closest('.sticky').querySelectorAll('.step').length])));
-      return [...(wide ? [`${wide}px 넘침`] : []), ...(unseen.length ? [`보이지 않은 글 ${unseen.length}개: ${list(unseen)}`] : []), ...last.filter(([now, steps]) => now !== steps).map(() => '고정 무대가 마지막 단계가 아님')];
+      const guide = await env.with(size, 'bare', (page) => page.locator(`.preview a[href="${WEB}"]`).isVisible());
+      return [...(guide ? [] : ['웹 버전 안내가 보이지 않음']), ...(wide ? [`${wide}px 넘침`] : []), ...(unseen.length ? [`보이지 않은 글 ${unseen.length}개: ${list(unseen)}`] : []), ...last.filter(([now, steps]) => now !== steps).map(() => '고정 무대가 마지막 단계가 아님')];
     }),
   ],
 
@@ -1358,14 +1363,14 @@ const CHECKS = {
               const node = document.activeElement;
               if (node === document.body) return null;
               const look = getComputedStyle(node);
-              const kind = [['.bar nav a', 'chapter'], ['.agenda a', 'agenda'], ['.menu', 'menu'], ['.turn button', 'turn']].find(([selector]) => node.matches(selector))?.[1];
+              const kind = [['.bar nav a', 'chapter'], ['.agenda a', 'agenda'], ['.menu', 'menu'], ['.turn button', 'turn'], ['.repo', 'repo']].find(([selector]) => node.matches(selector))?.[1];
               return { kind: kind ?? node.localName, ring: look.outlineStyle !== 'none' && parseFloat(look.outlineWidth) >= 2 };
             });
             if (!now) break;
             kinds[now.kind] = (kinds[now.kind] ?? 0) + 1;
             if (!now.ring) bad.push(`${now.kind}에 초점 테두리가 없음`);
           }
-          const want = phone ? { menu: 1, agenda: 5 } : { chapter: 5, agenda: 5, turn: 2 };
+          const want = phone ? { menu: 1, repo: 1, agenda: 5 } : { chapter: 5, agenda: 5, turn: 2 };
           if (Object.keys({ ...kinds, ...want }).some((kind) => kinds[kind] !== want[kind])) bad.push(`Tab으로 닿는 곳: ${JSON.stringify(kinds)}`);
           await page.evaluate(() => document.activeElement.blur());
           if (phone) {
@@ -1405,7 +1410,7 @@ const CHECKS = {
     const { clicks, scenes } = await env.content();
     const tally = {};
     for (const kind of clicks) tally[kind] = (tally[kind] ?? 0) + 1;
-    const want = { menu: 1, chapter: 5, agenda: 5, turn: 2 };
+    const want = { menu: 1, chapter: 5, agenda: 5, turn: 2, repo: 1, web: 1 };
     const bad = Object.keys({ ...want, ...tally }).filter((kind) => tally[kind] !== want[kind]).map((kind) => `${kind} ${tally[kind] ?? 0}개`);
     if (scenes.some((scene) => scene.hidden)) bad.push('장 안에 접힌 패널이 있음');
     const pointer = await env.with(DESK, 'move', (page) => page.evaluate(() => [...document.querySelectorAll('body *')].filter((node) => getComputedStyle(node).cursor === 'pointer' && !node.closest('a, button')).length));

@@ -65,10 +65,13 @@
 
 
   /* 표지와 목차 */
-  .cover { align-content: normal; }
   .cover .wrap { grid-template-rows: minmax(0, 1fr); }
+  /* 스크립트가 없으면 안내 줄과 머리글이 자리를 차지하므로 그만큼 줄여 한 화면에 맞춥니다. */
+  :root:not(.js) .cover { min-height: 0; padding-top: 0; }
+  :root:not(.js) .cover .wrap { min-height: calc(100dvh - 2 * var(--bar-h) - var(--foot-h)); }
   .cover h1 { font-size: 6rem; }
   .lead { margin-top: 2.25rem; font-size: 1.875rem; line-height: 1.45; }
+  .repo { font-size: 1.125rem; }
   .agenda a { grid-template-columns: 6rem minmax(0, 1.15fr) minmax(0, 1fr); align-items: baseline; gap: 0 2rem; padding: 1.25rem 0.75rem; transition: background-color 160ms; }
   .agenda a::before { grid-row: auto; font-size: 2.25rem; line-height: 1.2; }
   .agenda b { font-size: 1.6rem; }

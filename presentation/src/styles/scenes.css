@@ -1,10 +1,15 @@
 /* 장마다의 배치. 작은 화면의 세로 흐름입니다. */
 
 /* 표지 */
-.cover { display: grid; align-content: center; min-height: calc(100svh - var(--bar-h) - var(--foot-h)); }
-.cover .body { margin-top: 0; }
+.cover { display: grid; min-height: calc(100svh - var(--bar-h) - var(--foot-h)); }
+.cover .wrap { display: grid; }
+.cover .body { grid-template-rows: 1fr auto 1fr; margin-top: 0; }
+.cover-title { grid-row: 2; }
 .dot { display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.08em; }
 .lead { margin-top: 20px; color: var(--sub); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.repo { grid-row: 3; place-self: end start; font-size: 16px; font-weight: 600; }
+.repo, .preview a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+.repo:hover, .preview a:hover { text-decoration-color: currentColor; }
 
 /* 목차 */
 .agenda { counter-reset: n; border-top: 3px solid var(--key); }

@@ -36,6 +36,9 @@ const CHAPTERS = [
   { id: 'lessons', name: '문제와 해결', scenes: [s26, s27] },
 ];
 
+/** 스크립트가 꺼진 미리보기에서만 보입니다. */
+const preview = '<noscript><p class="preview">미리보기에서는 애니메이션이 제한됨. 브라우저에서 열거나 <a href="https://ckkim817.github.io/category-classifier-architecture/" target="_blank" rel="noopener noreferrer">웹 버전 바로 보기</a></p></noscript>';
+
 const header = `<header class="bar"><p class="brand">대규모 카테고리 분류 모델 설계 과제</p>
 <button type="button" class="menu" aria-expanded="false" aria-controls="chapters">메뉴</button>
 <nav id="chapters" aria-label="챕터">${CHAPTERS.map(({ id, name }) => `<a href="#${id}">${name}</a>`).join('')}</nav></header>
@@ -54,5 +57,5 @@ export default function page(ctx) {
   const chapters = CHAPTERS.map(({ id, scenes }) => ({ id, pages: draw(scenes) }));
   const pages = [...opening, ...chapters.flatMap((chapter) => chapter.pages)];
   const body = chapters.map(({ id, pages: own }) => `<div class="chapter" id="${id}" data-chapter="${id}">${own.join('\n')}</div>`);
-  return `${header}<main>${opening.join('\n')}\n${body.join('\n')}</main>${footer(pages.length)}`;
+  return `${preview}${header}<main>${opening.join('\n')}\n${body.join('\n')}</main>${footer(pages.length)}`;
 }

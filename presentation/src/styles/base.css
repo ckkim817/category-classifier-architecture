@@ -91,6 +91,10 @@ mark { color: inherit; background: linear-gradient(var(--tint), var(--tint)) 0 8
 .facts b { display: block; font-weight: 750; }
 .facts span[data-desc] { display: block; }
 
+/* 스크립트가 꺼진 미리보기에서만 보이는 안내 */
+.preview { padding: 9px 20px; background: var(--soft); color: var(--sub); font-size: 15px; text-align: center; text-wrap: balance; }
+.preview a { color: var(--key); font-weight: 700; }
+
 /* 머리글 */
 .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: var(--bar-h); padding: 0 20px; background: var(--paper); box-shadow: 0 1px 0 0 var(--rule); }
 .brand { font-size: 16px; font-weight: 750; letter-spacing: -0.02em; }
