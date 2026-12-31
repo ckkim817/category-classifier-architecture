@@ -1,0 +1,73 @@
+/* 그림 안에서만 쓰는 색. 파랑은 확정된 것, 빨강은 막아야 할 것입니다. */
+:where(path, rect, circle, ellipse):where([class^="s-"], [class*=" s-"]):where(:not([fill])) { fill: none; }
+.f-none { fill: none; }
+.f-key { fill: var(--key); }
+.f-paper { fill: var(--paper); }
+.f-soft { fill: var(--soft); }
+.f-back { fill: var(--bg); }
+.f-rule { fill: var(--rule); }
+.f-line, .f-on-line { fill: var(--line); }
+.f-tint { fill: var(--tint); }
+.f-t2 { fill: var(--t2); }
+.f-t3 { fill: var(--t3); }
+.f-t4 { fill: var(--t4); }
+.f-stop { fill: var(--stop); }
+.f-on-stop { fill: var(--on-key-stop); }
+.f-off { fill: var(--on-key-off); }
+.f-on-key { fill: var(--on-key-sub); }
+.f-on-t { fill: var(--on-key-t); }
+.a-1 { fill: var(--art-1); }
+.a-2 { fill: var(--art-2); }
+.a-3 { fill: var(--art-3); }
+.a-4 { fill: var(--art-4); }
+
+.s-key { stroke: var(--key); }
+.s-paper { stroke: var(--paper); }
+.s-soft { stroke: var(--soft); }
+.s-line { stroke: var(--line); }
+.s-t3 { stroke: var(--t3); }
+.s-stop { stroke: var(--stop); }
+.s-off { stroke: var(--on-key-off); }
+.s-on-stop { stroke: var(--on-key-stop); }
+
+svg text { font-family: inherit; fill: var(--fg); }
+svg text.f-paper { fill: var(--paper); }
+.tx { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.tx.big { font-size: 18px; letter-spacing: -0.02em; }
+.tx.hub { font-size: 32px; letter-spacing: -0.04em; }
+.w6 { font-weight: 600; }
+.w7 { font-weight: 700; }
+.w8 { font-weight: 800; }
+
+.stretch { width: 100%; }
+.sketch { width: 100%; }
+.defs { position: absolute; }
+.lane { position: relative; }
+.over { position: absolute; top: 0; height: 100%; overflow: visible; }
+
+/* 칸의 상태 */
+.tiles rect { stroke-width: 1.2; stroke: var(--line); fill: var(--rule); }
+.tiles rect[data-state="t2"] { fill: var(--t2); stroke: var(--t2); }
+.tiles rect[data-state="t3"] { fill: var(--t3); stroke: var(--t3); }
+.tiles rect[data-state="t4"] { fill: var(--t4); stroke: var(--t4); }
+.tiles rect[data-state="t5"] { fill: var(--paper); stroke: var(--key); stroke-width: 2; }
+.tiles rect[data-state="spent"] { fill: var(--t3); stroke: var(--t3); }
+.tiles rect[data-over][data-state] { fill: url(#h-over); stroke: var(--stop); stroke-width: 1; }
+.tiles rect[data-over][data-state="pending"] { opacity: 0; }
+
+/* 무대의 라벨은 저마다 자기 스텝에서만 보입니다. */
+.stage-svg { overflow: visible; }
+.stage-svg [data-at] { opacity: 0; }
+.stage-svg[data-now="1"] [data-at~="1"],
+.stage-svg[data-now="2"] [data-at~="2"],
+.stage-svg[data-now="3"] [data-at~="3"],
+.stage-svg[data-now="4"] [data-at~="4"],
+.stage-svg[data-now="5"] [data-at~="5"],
+.stage-svg[data-now="6"] [data-at~="6"],
+.stage-svg[data-now="7"] [data-at~="7"] { opacity: 1; --wait: 380ms; }
+.stage-svg .label { font-size: 26px; }
+.stage-svg .label.huge { font-size: 50px; letter-spacing: -0.04em; }
+
+/* 화면에 따라 한 벌만 보입니다. */
+[data-only] { width: 100%; }
+[data-only="wide"], .on-deck { display: none; }

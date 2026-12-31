@@ -1,0 +1,68 @@
+/* 감춘 모습은 [data-off]에서만 만듭니다. 스크립트가 없거나 움직임을 줄인 화면에서는 처음부터 다 보입니다. */
+:root {
+  --out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --even: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+@media screen {
+  /* 스텝: 살짝 올라오며 나타납니다. 뒤로 갈 때는 바로 사라집니다. */
+  .js [data-in], .js [data-on], .js [data-viz] { transition: opacity 420ms var(--out) calc(var(--i, 0) * 70ms), translate 420ms var(--out) calc(var(--i, 0) * 70ms), visibility 0s; }
+  .js [data-off] { opacity: 0; visibility: hidden; translate: 0 14px; transition: opacity 140ms, visibility 0s 140ms, translate 0s 140ms; }
+  .js g[data-off], .js path[data-off] { translate: none; }
+
+  /* 막대의 성장 */
+  .grow-x, .grow-y { transform-box: fill-box; transition: transform 700ms var(--out) calc(var(--i, 0) * 80ms); }
+  .grow-x { transform-origin: 0 50%; }
+  .grow-y { transform-origin: 50% 100%; }
+  .js [data-off] .grow-x { transform: scaleX(0); transition: none; }
+  .js [data-off] .grow-y { transform: scaleY(0); transition: none; }
+  .wipe-x { clip-path: inset(-6px); transition: clip-path 1100ms var(--even); }
+  .js [data-off] .wipe-x { clip-path: inset(-6px 100% -6px -6px); transition: none; }
+  .draw-x { clip-path: inset(0); transition: clip-path 1200ms var(--even); }
+  .js [data-off] .draw-x { clip-path: inset(0 100% 0 0); transition: none; }
+  .over { transition: opacity 240ms 560ms; }
+  .js [data-off] .over { opacity: 0; transition: none; }
+
+  /* 선 긋기 */
+  .draw { stroke-dasharray: 1 2; stroke-dashoffset: 0; transition: stroke-dashoffset 460ms var(--even) calc(var(--i, 0) * 160ms + 120ms); }
+  .tip { transition: opacity 120ms calc(var(--i, 0) * 160ms + 500ms); }
+  .js [data-off] .draw, .js .draw[data-off] { stroke-dashoffset: 1; transition: none; }
+  .js [data-off] .tip, .js .tip[data-off] { opacity: 0; transition: none; }
+
+  /* 형광펜 */
+  .js mark[data-in] { transition: opacity 420ms var(--out), background-size 600ms var(--out) 160ms; }
+  .js mark[data-off] { --fill: 0%; }
+
+  /* 긴 상세 이미지가 조각으로 갈라집니다. */
+  .piece { transition: transform 800ms var(--in-out) calc(var(--n) * 25ms); }
+  .cut { transition: opacity 240ms 500ms; }
+
+  /* 고정 무대 */
+  .tiles rect { transition: transform 800ms var(--in-out), fill 800ms var(--in-out), stroke 800ms var(--in-out), opacity 800ms var(--in-out); transition-delay: calc(var(--d, 0) * 1ms); }
+  .ring { transition: transform 800ms var(--in-out); transition-delay: calc(var(--d, 0) * 1ms); }
+  .stage-svg [data-at] { transition: opacity 200ms var(--wait, 0ms); }
+  .pulse { fill: none; stroke: var(--key); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: pulse 1800ms var(--out) infinite; }
+  .today .pulse { stroke: var(--on-key-stop); }
+
+  /* 달력 표시자와 바퀴 */
+  .today { transition: transform 900ms var(--in-out); }
+  .wheel { transition: transform 900ms var(--in-out); }
+  .station { transition: opacity 300ms; }
+
+  .bar, .foot { transition: background-color 280ms, color 280ms, box-shadow 280ms; }
+  .js .bar nav { transition: transform 240ms var(--out), visibility 0s 240ms; }
+  .js.sheet-open .bar nav { transition: transform 240ms var(--out); }
+  .scrim { transition: opacity 240ms, visibility 0s 240ms; }
+  .sheet-open .scrim { transition: opacity 240ms; }
+}
+@keyframes pulse {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.3); }
+}
+
+.settling, .settling * { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

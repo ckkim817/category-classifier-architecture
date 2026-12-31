@@ -1,0 +1,116 @@
+/* 색, 글, 머리글과 아래 막대. 작은 화면을 바탕으로 쓰고, 넘겨 보는 화면은 deck.css가 덮어씁니다. */
+:root {
+  --key: #191A1D;
+  --paper: #FFFFFF;
+  --soft: #F6F6F7;
+  --rule: #E3E7EF;
+  --sub: #545A63;
+  --line: #8A909B;
+  --tint: #DCE6F8;
+  --t2: #608BDA;
+  --t3: #3565C4;
+  --t4: #17336F;
+  --stop: #EA3F49;
+  --on-key-sub: #B9BEC8;
+  --on-key-off: #3A3D45;
+  --on-key-t: #5C8AE6;
+  --on-key-stop: #F0525C;
+  --art-1: #8FA3C8;
+  --art-2: #C9D3E6;
+  --art-3: #5E6F92;
+  --art-4: #EEF0F5;
+
+  --bar-h: 56px;
+  --foot-h: 52px;
+  --desc: 17px;
+  --small: 15px;
+  --name: 19px;
+  --measure: min(100vw - 40px, 640px);
+
+  --bg: var(--paper);
+  --fg: var(--key);
+  --muted: var(--sub);
+  --hair: var(--rule);
+}
+
+.paper { --bg: var(--paper); }
+.soft { --bg: var(--soft); --hair: var(--art-2); }
+.key-tone { --bg: var(--key); --fg: var(--paper); --muted: var(--on-key-sub); --hair: var(--on-key-off); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar-h) + 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--key);
+  font: 500 var(--desc)/1.55 "Wanted Sans", sans-serif;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+b, strong { font-weight: 750; }
+em, i, dfn { font-style: normal; }
+small { font-size: inherit; }
+svg { display: block; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { margin: 0; padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0; text-align: left; font-weight: inherit; }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { letter-spacing: -0.035em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 9.6vw, 56px); font-weight: 800; line-height: 1.16; }
+h2 { font-size: clamp(27px, 7.4vw, 38px); font-weight: 800; line-height: 1.25; }
+h3 { font-size: 23px; font-weight: 750; line-height: 1.35; letter-spacing: -0.03em; }
+[data-fig], .keep { white-space: nowrap; }
+[data-desc] { text-wrap: pretty; }
+br.on-deck { display: none; }
+dfn { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; text-decoration-color: var(--line); }
+h2 dfn { text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+mark { color: inherit; background: linear-gradient(var(--tint), var(--tint)) 0 88% / var(--fill, 100%) 46% no-repeat; }
+
+/* 장의 틀: 제목, 내용, 맨 아래의 말과 시사점 */
+.wrap { width: var(--measure); margin-inline: auto; }
+.scene { background: var(--bg); color: var(--fg); padding-block: 56px; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+.close { display: grid; gap: 22px; margin-top: 36px; }
+.say { color: var(--muted); font-size: 18px; font-weight: 600; line-height: 1.55; letter-spacing: -0.015em; text-wrap: pretty; }
+.so { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; padding-top: 18px; border-top: 2px solid var(--fg); font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+.so svg { width: 24px; margin-top: 7px; }
+.note { color: var(--muted); font-size: var(--small); }
+.sub-title { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.4; }
+.mark { flex: none; width: 18px; height: 18px; }
+
+/* 사실 목록: 이름 아래 내용, 한 줄에 사실 하나 */
+.facts { display: grid; align-content: start; }
+.facts li { padding: 12px 0; border-top: 1px solid var(--hair); }
+.facts b { display: block; font-weight: 750; }
+.facts span[data-desc] { display: block; }
+
+/* 머리글 */
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: var(--bar-h); padding: 0 20px; background: var(--paper); box-shadow: 0 1px 0 0 var(--rule); }
+.brand { font-size: 16px; font-weight: 750; letter-spacing: -0.02em; }
+.menu { display: none; }
+.js .menu { display: grid; place-items: center; min-width: 60px; height: 40px; border: 1.5px solid var(--key); font-size: 15px; font-weight: 700; }
+.bar nav { display: none; }
+.js .bar nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; padding: 14px 20px 26px; border-top: 3px solid var(--key); background: var(--paper); visibility: hidden; transform: translateY(100%); }
+.bar nav a { position: relative; display: grid; align-items: center; height: 50px; border-top: 1px solid var(--rule); font-size: 18px; font-weight: 600; color: var(--sub); }
+.bar nav a:first-child { border-top: 0; }
+.bar nav a[aria-current] { color: var(--key); font-weight: 750; }
+.bar nav a[aria-current]::before { content: ""; position: absolute; inset: 0 auto 0 -20px; width: 4px; background: var(--key); }
+.js.sheet-open .bar nav { visibility: visible; transform: none; }
+.scrim { position: fixed; inset: 0; z-index: 25; background: rgb(25 26 29 / 44%); opacity: 0; visibility: hidden; }
+.sheet-open .scrim { opacity: 1; visibility: visible; }
+.sheet-open .bar { z-index: 30; }
+button:active { transform: scale(0.98); }
+
+/* 아래 막대. 스크립트가 없으면 넘길 수 없으므로 숨깁니다. */
+.foot { display: none; }
+.js .foot { position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 16px; height: var(--foot-h); padding: 0 20px; background: var(--paper); box-shadow: 0 -1px 0 0 var(--rule); font-size: 15px; font-weight: 600; }
+.dots, .turn { display: none; }
+.pager { margin-left: auto; color: var(--sub); font-variant-numeric: tabular-nums; }
+.pager b { color: var(--key); }
