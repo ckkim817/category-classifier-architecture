@@ -4,7 +4,7 @@
 
 ## 바로 보기
 
-- **인터랙티브 프레젠테이션 (GitHub Pages)**: https://ckkim817.github.io/category-classifier-architecture/ (프레젠테이션 빌드 반영 시 자동 게시)
+- **인터랙티브 프레젠테이션 (GitHub Pages)**: https://ckkim817.github.io/category-classifier-architecture/
 - **최종 통합 마스터 설계서**: [docs/category-classifier-master-design.md](docs/category-classifier-master-design.md)
 
 ## 문서 구성
